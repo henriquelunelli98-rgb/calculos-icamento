@@ -91,6 +91,28 @@ App.montarBloco = function (cont, chave, def, valores, aoMudar) {
   cont.appendChild(card);
 };
 
+// ---------- validação contra a planilha (ferramentas/referencia_*.json gerado por cenarios.ps1) ----------
+// calcular(ent) devolve { 'C14': valor, ... } com o endereço da célula da planilha como chave.
+App.N = x => (x === '' || x === undefined || x === null || typeof x !== 'number') ? (typeof x === 'string' && x.trim() !== '' && !isNaN(+x) ? +x : 0) : x;
+// verificação a ≤ b; com dado inválido (divisão por zero etc.) devolve ERRO, como o Excel
+App.ok = (a, b) => (typeof a !== 'number' || typeof b !== 'number' || !isFinite(a) || !isFinite(b)) ? 'ERRO' : (a <= b ? 'OK' : 'NÃO PASSA');
+App.validar = async function (calcular, url, ignorar) {
+  const ref = await (await fetch(url, { cache: 'no-store' })).json();
+  const rel = []; let n = 0; const acum = {};   // na planilha, o que um cenário não muda fica do anterior
+  (Array.isArray(ref) ? ref : [ref]).forEach((c, i) => {
+    Object.assign(acum, c.ent);
+    const r = calcular(Object.assign({}, acum));
+    Object.keys(r).forEach(k => {
+      if (!(k in c.v) || (ignorar && ignorar.includes(k))) return;
+      let a = r[k]; const x = c.v[k]; n++;
+      if (typeof a === 'number' && !isFinite(a)) a = 'ERRO';
+      const ok = typeof x === 'number' ? (typeof a === 'number' && Math.abs(a - x) <= 1e-9 * Math.max(1, Math.abs(x))) : String(a ?? '') === String(x ?? '');
+      if (!ok) rel.push(`cen ${i + 1} ${k}: app=${a} planilha=${x}`);
+    });
+  });
+  return `${n} comparações, ${rel.length} divergências` + (rel.length ? '\n' + rel.slice(0, 60).join('\n') : '');
+};
+
 // valores salvos por tela (os últimos dados digitados ficam no aparelho)
 App.estado = function (chave, padrao) {
   let s = null; try { s = JSON.parse(localStorage.getItem('v:' + chave)); } catch (e) { }
