@@ -1,14 +1,7 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v0.3';
-const PROXIMOS = [
-  ['Cisalhamento do pino', 'Pino, olhal BTH-1, parafusos 8.8/10.9/12.9'],
-  ['Gancho', 'Winkler-Bach, gancho C/Z, chapa'],
-  ['Forças', 'Eslingas, alavancas, decomposição'],
-  ['Flambagem', 'Euler, BTH-1, NBR 8800, EN 1993'],
-  ['Torque', 'Torque e torção de eixo'],
-  ['Travessão X passante', ''], ['Travessão retangular', ''], ['Tenaz', 'Força de aperto N'],
-];
+const VERSAO = 'v1.0';
+const PROXIMOS = [];
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 
 function rota() {
