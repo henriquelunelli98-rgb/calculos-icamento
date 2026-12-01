@@ -1,8 +1,7 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v0.1';
+const VERSAO = 'v0.2';
 const PROXIMOS = [
-  ['MF - Pré-dimensionamento', 'MF dos 6 casos, Wx/Ix necessários, perfil sugerido'],
   ['Travessão', 'Flexão, flecha e olhais'],
   ['Cisalhamento do pino', 'Pino, olhal BTH-1, parafusos 8.8/10.9/12.9'],
   ['Gancho', 'Winkler-Bach, gancho C/Z, chapa'],
