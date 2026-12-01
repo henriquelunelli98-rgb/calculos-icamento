@@ -1,8 +1,7 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v0.2';
+const VERSAO = 'v0.3';
 const PROXIMOS = [
-  ['Travessão', 'Flexão, flecha e olhais'],
   ['Cisalhamento do pino', 'Pino, olhal BTH-1, parafusos 8.8/10.9/12.9'],
   ['Gancho', 'Winkler-Bach, gancho C/Z, chapa'],
   ['Forças', 'Eslingas, alavancas, decomposição'],

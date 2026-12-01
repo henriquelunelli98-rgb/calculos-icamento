@@ -81,7 +81,7 @@ App.montarBloco = function (cont, chave, def, valores, aoMudar) {
     linha.appendChild(lab);
     let txt = r.tipo === 'util' ? App.pct(r.valor) : App.fmt(r.valor, r.casas);
     const v = App.el('span', { class: 'val' }, txt);
-    if (r.tipo === 'verif') v.classList.add(r.valor === 'OK' ? 'ok' : (r.valor === 'NÃO PASSA' || /INVÁLID/.test(r.valor) ? 'nok' : 'x'));
+    if (r.tipo === 'verif') v.classList.add(/^(OK|APROVADO)$/.test(r.valor) ? 'ok' : (/^(NÃO PASSA|REPROVADO)$/.test(r.valor) || /INVÁLID/.test(r.valor) ? 'nok' : 'x'));
     if (r.tipo === 'util' && isFinite(r.valor) && r.valor !== '') v.classList.add(r.valor <= 1 ? 'ok' : 'nok');
     linha.appendChild(v);
     linha.appendChild(App.el('span', { class: 'un' }, r.un || ''));
