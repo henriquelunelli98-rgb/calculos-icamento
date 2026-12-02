@@ -158,3 +158,22 @@ main { flex: 1; padding: .8rem; max-width: 900px; width: 100%; margin: 0 auto; }
 .rel-pct.nok { background: #ffc7ce; color: #9c0006; }
 
 .inicio-logo .nome-app { font-size: 1.5rem; font-weight: 800; letter-spacing: .04em; color: var(--logo); margin-top: .5rem; }
+
+/* ---------- guia técnico ---------- */
+details.guia { padding: 0; }
+details.guia summary { cursor: pointer; padding: .85rem .9rem; font-weight: 700; color: var(--cor); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+:root[data-tema="escuro"] details.guia summary { color: color-mix(in srgb, var(--cor) 55%, #fff); }
+details.guia summary::-webkit-details-marker { display: none; }
+details.guia summary::after { content: '+'; font-size: 1.3rem; color: var(--suave); }
+details.guia[open] summary::after { content: '−'; }
+details.guia[open] summary { border-bottom: 2px solid var(--cor); }
+.g-corpo { padding: .4rem .9rem .9rem; font-size: .92rem; line-height: 1.55; }
+.g-corpo ul { padding-left: 1.1rem; margin: .4rem 0; }
+.g-corpo li { margin: .25rem 0; }
+.g-form { white-space: pre-wrap; font-family: "Cambria Math", "Times New Roman", serif; font-size: 1rem; background: var(--fundo); border-left: 3px solid var(--cor); padding: .4rem .6rem; margin: .45rem 0; border-radius: 0 6px 6px 0; overflow-x: auto; }
+.g-normas dt, .g-siglas dt { font-weight: 700; margin-top: .6rem; }
+.g-normas dd, .g-siglas dd { margin: .15rem 0 0 0; color: var(--suave); }
+.g-siglas { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; }
+.g-siglas dt { margin: 0; } .g-siglas dd { margin: 0; }
+.g-amarelo { background: var(--base-fundo); color: var(--base-texto); padding: 0 .3rem; border-radius: 4px; font-weight: 700; }
+.g-verde { background: var(--obtido-fundo); color: var(--obtido-texto); padding: 0 .3rem; border-radius: 4px; font-weight: 700; }

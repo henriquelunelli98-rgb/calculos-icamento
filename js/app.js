@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.5';
+const VERSAO = 'v2.6';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -32,6 +32,7 @@ function rota() {
   if (id === 'verificar') { tit.textContent = 'Verificação rápida'; telaVerificar(tela); return; }
   if (id === 'projetos') { tit.textContent = 'Projetos'; App.telaProjetos(tela); return; }
   if (id === 'relatorios') { tit.textContent = 'Relatórios'; App.telaRelatorios(tela); return; }
+  if (id === 'guia') { tit.textContent = 'Guia técnico'; App.telaGuia(tela); return; }
   if (p[0] === 'projeto' && p.length === 2) { tit.textContent = 'Projeto ' + p[1]; App.telaProjeto(tela, p[1]); return; }
   if (p[0] === 'projeto' && p[2] === 'novo') { tit.textContent = 'Nova etapa'; App.telaEtapa(tela, p[1], p[3], null); return; }
   if (p[0] === 'projeto' && p[2] === 'etapa') { tit.textContent = 'Etapa do projeto'; App.telaEtapa(tela, p[1], null, p[3]); return; }
@@ -51,6 +52,7 @@ function telaInicial(tela) {
     ['verificar', 'Verificação rápida', 'Calcular e conferir sem vincular a projeto. Os últimos valores ficam salvos.', '⚡'],
     ['projetos', 'Projetos', 'Estudo de caso: abra pelo código do projeto, salve cada etapa de cálculo e gere o memorial.' + (nProj ? ` (${nProj} salvo${nProj > 1 ? 's' : ''})` : ''), '📁'],
     ['relatorios', 'Relatórios', 'Memoriais emitidos por revisão, impressão em PDF e backup dos projetos.', '📄'],
+    ['guia', 'Guia técnico', 'Normas utilizadas, fórmulas de cada cálculo, como usar e o que avaliar.', '📘'],
   ];
   const g = App.el('div', { class: 'inicio-ops' });
   ops.forEach(([h, t, d, ic]) => g.appendChild(App.el('a', { class: 'op', href: '#' + h }, `<span class="op-ic">${ic}</span><span><b>${t}</b><small>${d}</small></span>`)));
