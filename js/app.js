@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.4';
+const VERSAO = 'v2.5';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -38,13 +38,13 @@ function rota() {
   if (p[0] === 'relatorio') { tit.textContent = 'Relatório ' + p[1]; App.telaRelatorio(tela, p[1], p[2]); return; }
   const m = App.modulos.find(x => x.id === id);
   if (m) { tit.textContent = m.titulo; m.abrir(tela); return; }
-  tit.textContent = 'HL Engenharia';
+  tit.textContent = 'HL Engenharia - Lift Calculator';
   telaInicial(tela);
 }
 App.rota = rota;
 
 function telaInicial(tela) {
-  const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p>Cálculos de dispositivos de içamento</p>');
+  const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p class="nome-app">Lift Calculator</p><p>Cálculos de dispositivos de içamento</p>');
   tela.appendChild(cab);
   const nProj = Object.keys(App.proj.todos()).length;
   const ops = [

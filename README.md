@@ -1,4 +1,4 @@
-# Cálculos de Içamento (app)
+# HL Engenharia - Lift Calculator
 
 App de celular (PWA) feito a partir da planilha DESENVOLVIMENTO. Ele cobre cálculos de dispositivos de içamento: seções, perfis, flexão, flecha e outros. As fórmulas seguem ASME B30.20/BTH-1, NBR 8800, AISC 360 e EN 1993.
 

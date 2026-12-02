@@ -271,7 +271,7 @@
       });
       h += '</section>';
     });
-    h += `<div class="rel-ass"><div>______________________________<br>${esc(pj.resp || 'Responsável técnico')}</div><div>Gerado pelo app HL Engenharia – Cálculos de Içamento ${typeof VERSAO !== 'undefined' ? VERSAO : ''}. Confira com as normas vigentes antes da fabricação.</div></div>`;
+    h += `<div class="rel-ass"><div>______________________________<br>${esc(pj.resp || 'Responsável técnico')}</div><div>Gerado pelo app HL Engenharia - Lift Calculator ${typeof VERSAO !== 'undefined' ? VERSAO : ''}. Confira com as normas vigentes antes da fabricação.</div></div>`;
     tela.appendChild(App.el('article', { class: 'relatorio' }, h));
   };
 })();
