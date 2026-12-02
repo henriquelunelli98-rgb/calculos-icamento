@@ -37,7 +37,8 @@
     r.lim = t === 4 ? limRed : limRet;
     r.esbTxt = (t === 2 || t === 3) ? 'b/t ≤ 1,12·√(E/fy) = ' + App.fmt(limRet, 1) + ' (AISC 360)' : (t === 4 ? 'D/t ≤ 0,07·E/fy = ' + App.fmt(limRed, 1) + ' (AISC 360)' : (t === 1 ? 'Perfil aberto: flambagem lateral com torção não coberta.' : ''));
     r.verEsb = typeof r.esb !== 'number' ? 'OK' : (r.esb <= r.lim ? 'OK' : 'NÃO PASSA');
-    r.uEsb = typeof r.esb === 'number' ? r.esb / limRed : '';   // a planilha divide sempre por 0,07·E/fy
+    r.uEsb = typeof r.esb === 'number' ? r.esb / r.lim : '';   // b/t ÷ 1,12·√(E/fy) (tubo quadrado/retangular) ou D/t ÷ 0,07·E/fy (redondo)
+    r.limTxt = t === 4 ? 'Limite D/t = 0,07·E/fy' : 'Limite b/t = 1,12·√(E/fy)';
     r.semAv = t === 7 || (t === 1 && !(p && typeof p.h === 'number' && typeof p.tw === 'number'));
     return r;
   }

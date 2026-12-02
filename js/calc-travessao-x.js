@@ -110,7 +110,7 @@
             { rotulo: 'τ = k · V / Av', valor: r.C70, un: 'MPa' }, { rotulo: 'τadm', valor: r.C71, un: 'MPa', tipo: 'base' },
             { rotulo: 'Utilização τ', valor: r.D72, tipo: 'util' }, { rotulo: 'Verificação de cisalhamento', valor: r.C72, tipo: 'verif' },
             { rotulo: 'σeq = √(σ² + 3·τ²)', valor: r.C73, un: 'MPa' }, { rotulo: 'Utilização von Mises', valor: r.D74, tipo: 'util', ref: { rotulo: 'σadm = σy / FS', valor: r.C66, un: 'MPa' } }, { rotulo: 'Verificação von Mises', valor: r.C74, tipo: 'verif' },
-            { rotulo: 'Esbeltez da parede', valor: r.C75, un: '–', casas: 2, formula: r.sec.esbTxt }, { rotulo: 'Utilização (÷ 0,07·E/fy)', valor: r.D76, tipo: 'util', ref: { rotulo: 'Referência da % = 0,07·E/fy', valor: typeof r.D76 === 'number' ? r.C75 / r.D76 : '', un: '–', casas: 1 } }, { rotulo: 'Flambagem local da parede', valor: r.C76, tipo: 'verif' },
+            { rotulo: 'Esbeltez da parede', valor: r.C75, un: '–', casas: 2, formula: r.sec.esbTxt }, { rotulo: 'Utilização da esbeltez', valor: r.D76, tipo: 'util', ref: { rotulo: r.sec.limTxt, valor: typeof r.D76 === 'number' ? r.sec.lim : '', un: '–', casas: 1 } }, { rotulo: 'Flambagem local da parede', valor: r.C76, tipo: 'verif' },
             { rotulo: 'δ – flecha na ponta (tubo sozinho em Lb)', valor: r.C77, un: 'mm' }, { rotulo: 'δadm = 2·Lb / n', valor: r.C78, un: 'mm', tipo: 'base' },
             { rotulo: 'Utilização δ', valor: r.D79, tipo: 'util' }, { rotulo: 'Verificação de flecha', valor: r.C79, tipo: 'verif' },
             { tipo: 'html', html: App.desenhoFlecha({ caso: 4, d: r.C77, dadm: r.C78, L: r.C31, titulo: 'Braço em balanço a partir do centro (escala exagerada)' }) }]);
