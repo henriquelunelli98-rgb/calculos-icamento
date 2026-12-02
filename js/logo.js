@@ -17,16 +17,14 @@
   // opts: { cor (letras), cor2 (engrenagem), fundo (opcional), texto: true/false, largura }
   App.logoSVG = function (opts) {
     const o = Object.assign({ cor: '#1f4e79', cor2: '#c9d3de', fundo: '', texto: true, largura: 220 }, opts || {});
-    const alt = o.texto ? 170 : 140;
+    const alt = o.texto ? 176 : 140;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 ${alt}" width="${o.largura}" role="img" aria-label="HL Engenharia">` +
       (o.fundo ? `<rect width="300" height="${alt}" rx="18" fill="${o.fundo}"/>` : '') +
-      `<path d="${engrenagem(150, 70, 58, 47, 12, 17)}" fill="${o.cor2}" fill-rule="evenodd"/>` +
-      `<circle cx="150" cy="70" r="30" fill="none" stroke="${o.cor2}" stroke-width="3" opacity=".9"/>` +
-      `<text x="96" y="98" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="84" fill="${o.cor}">H</text>` +
-      `<rect x="146" y="22" width="8" height="96" rx="2" fill="${o.cor}" transform="rotate(12 150 70)"/>` +
-      `<text x="206" y="98" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="84" fill="${o.cor}">L</text>` +
-      (o.texto ? `<line x1="40" y1="134" x2="260" y2="134" stroke="${o.cor}" stroke-width="2"/>` +
-        `<text x="150" y="160" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="600" font-size="20" letter-spacing="9" fill="${o.cor}">ENGENHARIA</text>` : '') +
+      `<path d="${engrenagem(150, 70, 66, 54, 14, 18)}" fill="${o.cor2}" fill-rule="evenodd"/>` +
+      `<circle cx="150" cy="70" r="40" fill="none" stroke="${o.cor2}" stroke-width="3" opacity=".9"/>` +
+      `<text x="150" y="99" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="88" letter-spacing="-2" fill="${o.cor}">HL</text>` +
+      (o.texto ? `<line x1="40" y1="143" x2="260" y2="143" stroke="${o.cor}" stroke-width="2"/>` +
+        `<text x="150" y="168" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="600" font-size="20" letter-spacing="9" fill="${o.cor}">ENGENHARIA</text>` : '') +
       `</svg>`;
   };
 })();
