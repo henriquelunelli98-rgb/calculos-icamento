@@ -1,6 +1,6 @@
 // Service worker: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova, mude o número abaixo para o celular baixar os arquivos novos.
-const CACHE = 'icamento-v2.2';
+const CACHE = 'icamento-v2.3';
 const ARQUIVOS = [
   './',
   'index.html',

@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.2';
+const VERSAO = 'v2.3';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 

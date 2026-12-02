@@ -1,5 +1,5 @@
 {
-    "extraido":  "2026-12-01 15:06",
+    "extraido":  "2026-12-02 11:10",
     "criterios":  {
                       "g":  9.81,
                       "psi":  1.2,
@@ -2142,7 +2142,7 @@
                        "b":  null,
                        "tw":  null,
                        "tf":  null,
-                       "massa":  null,
+                       "massa":  6.11,
                        "A":  7.78,
                        "Ix":  71,
                        "Wx":  18.1,
@@ -2159,7 +2159,7 @@
                        "b":  null,
                        "tw":  null,
                        "tf":  null,
-                       "massa":  null,
+                       "massa":  7.44,
                        "A":  9.18,
                        "Ix":  79,
                        "Wx":  19.66,
