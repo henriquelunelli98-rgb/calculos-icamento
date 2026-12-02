@@ -177,3 +177,13 @@ details.guia[open] summary { border-bottom: 2px solid var(--cor); }
 .g-siglas dt { margin: 0; } .g-siglas dd { margin: 0; }
 .g-amarelo { background: var(--base-fundo); color: var(--base-texto); padding: 0 .3rem; border-radius: 4px; font-weight: 700; }
 .g-verde { background: var(--obtido-fundo); color: var(--obtido-texto); padding: 0 .3rem; border-radius: 4px; font-weight: 700; }
+
+/* ---------- fundo da tela inicial: balancim cruzado ---------- */
+main.inicio { position: relative; overflow: hidden; }
+.inicio-fundo { position: absolute; left: 50%; top: 175px; width: min(125%, 780px); transform: translateX(-50%); opacity: .34; pointer-events: none; z-index: 0; }
+:root[data-tema="escuro"] .inicio-fundo { opacity: .4; }
+.inicio-fundo svg { width: 100%; height: auto; display: block; }
+main.inicio > *:not(.inicio-fundo) { position: relative; z-index: 1; }
+main.inicio .op { background: color-mix(in srgb, var(--cartao) 72%, transparent); backdrop-filter: blur(1.5px); }
+main.inicio .inicio-logo { margin-bottom: 9.5rem; }
+@media (min-width: 700px) { .inicio-fundo { top: 120px; width: 620px; } main.inicio .inicio-logo { margin-bottom: 11rem; } }

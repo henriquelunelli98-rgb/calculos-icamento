@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.6';
+const VERSAO = 'v2.7';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -23,6 +23,7 @@ function rota() {
   hashAnterior = location.hash;
   App.ctx = null;
   document.body.classList.remove('modo-relatorio');
+  document.getElementById('tela').classList.remove('inicio');
   const p = location.hash.replace('#', '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }), id = p.join('/');
   const tela = document.getElementById('tela');
   tela.innerHTML = ''; window.scrollTo(0, 0);
@@ -45,6 +46,8 @@ function rota() {
 App.rota = rota;
 
 function telaInicial(tela) {
+  tela.classList.add('inicio');
+  tela.appendChild(App.el('div', { class: 'inicio-fundo' }, App.fundoSVG()));
   const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p class="nome-app">Lift Calculator</p><p>Cálculos de dispositivos de içamento</p>');
   tela.appendChild(cab);
   const nProj = Object.keys(App.proj.todos()).length;
