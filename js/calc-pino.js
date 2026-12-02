@@ -63,13 +63,13 @@
         C24: 'SAE 1045', C25: 'A36', C26: 1200, C27: 12, C28: 2, C29: 15.88, C30: 50, C31: 18, C32: 1,
         C53: '12.9', C54: 'M16', C55: 1, C56: 0, C57: 1000, C58: 1, C59: 'Não' };
       const v = App.estado('pino', pad);
-      let aba = localStorage.getItem('pinoAba') || 'A';
+      let aba = App.aba('pinoAba', 'A');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), c = App.crit(), mudou = () => { App.guardar('pino', v); desenhar(); };
         const mats = () => App.materiais().map(m => m.nome);
         const abas = App.el('div', { class: 'abas' });
-        [['A', 'A) Seção'], ['B', 'B) Pino e olhal'], ['C', 'C) Parafusos']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; localStorage.setItem('pinoAba', k); desenhar(); }; abas.appendChild(b); });
+        [['A', 'A) Seção'], ['B', 'B) Pino e olhal'], ['C', 'C) Parafusos']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; App.setAba('pinoAba', k); desenhar(); }; abas.appendChild(b); });
         tela.appendChild(abas);
         const s = r.C9;
         if (aba === 'A') {

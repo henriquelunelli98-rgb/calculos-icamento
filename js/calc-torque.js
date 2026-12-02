@@ -42,12 +42,12 @@
     abrir(tela) {
       const pad = { C5: 20, C6: 300, C14: 2, C15: 1750, C16: 40, C17: 0.9, C27: 'SAE 1045', C28: 500, C29: 50, C30: 0, C31: 1000, C32: 80000, C46: '8.8', C47: 'M16', C48: 0.2, C49: 75, C62: 2000, C63: 50, C64: 1.5 };
       const v = App.estado('torque', pad);
-      let aba = localStorage.getItem('torqueAba') || 'A';
+      let aba = App.aba('torqueAba', 'A');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), mudou = () => { App.guardar('torque', v); desenhar(); };
         const abas = App.el('div', { class: 'abas' });
-        [['A', 'A) F × braço'], ['B', 'B) Motorredutor'], ['C', 'C) Torção de eixo'], ['D', 'D) Aperto de parafuso'], ['E', 'E) Giro de carga']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; localStorage.setItem('torqueAba', k); desenhar(); }; abas.appendChild(b); });
+        [['A', 'A) F × braço'], ['B', 'B) Motorredutor'], ['C', 'C) Torção de eixo'], ['D', 'D) Aperto de parafuso'], ['E', 'E) Giro de carga']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; App.setAba('torqueAba', k); desenhar(); }; abas.appendChild(b); });
         tela.appendChild(abas);
         const B = (k, titulo, fig, campos, res) => App.montarBloco(tela, 'tq' + k, { titulo, figura: 'img/torque-' + fig + '.png', campos, calcular: () => res }, v, mudou);
         if (aba === 'A') B('A', 'A) Torque = força × braço: T = F · d', 1, [{ id: 'C5', rotulo: 'F – força perpendicular ao braço', un: 'kgf' }, { id: 'C6', rotulo: 'd – braço até o eixo', un: 'mm' }], [

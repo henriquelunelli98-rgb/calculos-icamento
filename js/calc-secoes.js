@@ -75,6 +75,7 @@
         R('Utilização da flecha', dn ? d / dadm : '', '', 'util');
         R('Verificação da flecha (δ ≤ δadm)', dn ? (d <= dadm ? 'OK' : 'NÃO PASSA') : (d === '' ? 'Informe carga e L' : d), '', 'verif');
         R('Ix necessário para δadm', dn ? p.Ix * d / dadm / 1e4 : '', 'cm⁴');
+        out.push({ tipo: 'html', html: dn ? App.desenhoFlecha({ caso: nc, a: (v.a || 0) / v.L, d, dadm, L: v.L }) : '' });
     };
     tudo();
     const nc = CASOS.indexOf(v.caso) + 1 || 1;
@@ -97,12 +98,12 @@
   App.modulos.push({
     id: 'secoes', titulo: 'Seções', desc: '8 geometrias: A, I, W, r · σ = F/A · flexão e flecha (6 casos)',
     abrir(tela) {
-      let ativa = localStorage.getItem('secaoAtiva') || 'br';
+      let ativa = App.aba('secaoAtiva', 'br');
       const abas = App.el('div', { class: 'abas' }); tela.appendChild(abas);
       const corpo = App.el('div'); tela.appendChild(corpo);
       const desenhar = () => {
         abas.innerHTML = '';
-        SECOES.forEach(s => { const b = App.el('button', s.id === ativa ? { class: 'ativa' } : null, s.nome); b.onclick = () => { ativa = s.id; localStorage.setItem('secaoAtiva', ativa); desenhar(); }; abas.appendChild(b); });
+        SECOES.forEach(s => { const b = App.el('button', s.id === ativa ? { class: 'ativa' } : null, s.nome); b.onclick = () => { ativa = s.id; App.setAba('secaoAtiva', ativa); desenhar(); }; abas.appendChild(b); });
         const s = SECOES.find(x => x.id === ativa);
         const pad = { mat: 'SAE 1045', F: 1000, caso: CASOS[0], kg: 1000, psi: 'Sim', L: 1000, a: 0, MFm: '' };
         s.ent.forEach(([id, , val]) => pad[id] = val);

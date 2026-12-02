@@ -5,7 +5,7 @@
     id: 'perfis', titulo: 'Banco de perfis', desc: 'W, HP, I, U, L, tubos e barras: massa, A, Ix, Wx, rx, Iy, Wy, ry',
     abrir(tela) {
       const fams = [...new Set(App.dados.perfis.map(p => p.fam))];
-      let fam = localStorage.getItem('perfilFam') || 'W', txt = '';
+      let fam = App.aba('perfilFam', 'W'), txt = '';
       const card = App.el('section', { class: 'cartao' }); tela.appendChild(card);
       const abas = App.el('div', { class: 'abas' }); card.appendChild(abas);
       const busca = App.el('input', { class: 'busca', placeholder: 'Buscar (ex.: W 200, 80 x 40)…', type: 'search' }); card.appendChild(busca);
@@ -15,7 +15,7 @@
       const f = (v, n) => v === null || v === undefined ? '' : App.fmt(v, n);
       const desenhar = () => {
         abas.innerHTML = '';
-        ['Todas', ...fams].forEach(x => { const b = App.el('button', x === fam ? { class: 'ativa' } : null, x); b.onclick = () => { fam = x; localStorage.setItem('perfilFam', fam); desenhar(); }; abas.appendChild(b); });
+        ['Todas', ...fams].forEach(x => { const b = App.el('button', x === fam ? { class: 'ativa' } : null, x); b.onclick = () => { fam = x; App.setAba('perfilFam', fam); desenhar(); }; abas.appendChild(b); });
         const q = txt.toLowerCase().replace(/\s+/g, ''), w = App.num(minWx.value || 0);
         let lista = App.dados.perfis.filter(p => (fam === 'Todas' || p.fam === fam) && p.nome.toLowerCase().replace(/\s+/g, '').includes(q) && (!w || (p.Wx || 0) >= w));
         if (w) lista = lista.slice().sort((a, b) => (a.massa || 0) - (b.massa || 0));

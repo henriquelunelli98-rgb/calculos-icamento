@@ -102,7 +102,7 @@
       const pad = { C5: 'SAE 1045', C6: 2000, C13: SEC[0], C15: 35, C16: 25.4, C17: 90, C18: 25.4, C33: 50,
         C39: SEC[0], C41: 25.4, C42: 400, C43: 320, C44: 250, C45: 380, C46: 250, C47: 150, C48: 150, C49: 150, C50: 60, C51: 60, C52: 'SAE 1045' };
       const v = App.estado('gancho', pad);
-      let aba = localStorage.getItem('ganchoAba') || 'B';
+      let aba = App.aba('ganchoAba', 'B');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), mudou = () => { App.guardar('gancho', v); desenhar(); };
@@ -115,7 +115,7 @@
           { rotulo: 'σadm = σy / FS', valor: r.C9, un: 'MPa', tipo: 'base' },
           { rotulo: 'τadm', valor: r.C10, un: 'MPa', tipo: 'base' }] }, v, mudou);
         const abas = App.el('div', { class: 'abas' });
-        [['B', 'B) Gancho curvo'], ['C', 'C) Gancho C / Z']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; localStorage.setItem('ganchoAba', k); desenhar(); }; abas.appendChild(b); });
+        [['B', 'B) Gancho curvo'], ['C', 'C) Gancho C / Z']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; App.setAba('ganchoAba', k); desenhar(); }; abas.appendChild(b); });
         tela.appendChild(abas);
         if (aba === 'B') {
           const ch = r.C14 === 1;

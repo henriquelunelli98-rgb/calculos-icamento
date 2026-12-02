@@ -74,7 +74,7 @@
     abrir(tela) {
       const pad = { mat: 'SAE 1020', caso: CASOS[0], kg: 1000, L: 4500, a: 500, psi: 'Sim', MFm: '', TRm: '' };
       const v = App.estado('mf', pad);
-      let modo = localStorage.getItem('mfModo') || 'leve';
+      let modo = App.aba('mfModo', 'leve');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), c = App.crit(), mudou = () => { App.guardar('mf', v); desenhar(); };
@@ -108,7 +108,7 @@
         const card = App.el('section', { class: 'cartao' });
         card.appendChild(App.el('h2', null, modo === 'leve' ? 'D) Perfil mais leve de cada família' : 'E) Perfil de menor altura de cada família'));
         const abas = App.el('div', { class: 'abas' });
-        [['leve', 'Mais leve'], ['baixo', 'Menor altura']].forEach(([k, t]) => { const b = App.el('button', k === modo ? { class: 'ativa' } : null, t); b.onclick = () => { modo = k; localStorage.setItem('mfModo', k); desenhar(); }; abas.appendChild(b); });
+        [['leve', 'Mais leve'], ['baixo', 'Menor altura']].forEach(([k, t]) => { const b = App.el('button', k === modo ? { class: 'ativa' } : null, t); b.onclick = () => { modo = k; App.setAba('mfModo', k); desenhar(); }; abas.appendChild(b); });
         card.appendChild(abas);
         tela.appendChild(card);
         r.fam.forEach((f, i) => App.montarBloco(tela, 'mfF' + i, { titulo: f.nome, campos: [], calcular: () => linhasPerfil(f[modo], r, modo) }, v, mudou));

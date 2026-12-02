@@ -76,6 +76,7 @@ App.montarBloco = function (cont, chave, def, valores, aoMudar) {
   def.calcular(valores).forEach(r => {
     if (r.tipo === 'titulo') { saida.appendChild(App.el('h2', { style: 'margin-top:.8rem' }, r.rotulo)); return; }
     if (r.tipo === 'nota') { saida.appendChild(App.el('p', { class: 'nota' }, r.rotulo)); return; }
+    if (r.tipo === 'html') { if (r.html) saida.appendChild(App.el('div', { class: 'desenho' }, r.html)); return; }
     const linha = App.el('div', { class: 'campo ' + (r.tipo === 'base' ? 'base' : 'res') });
     const lab = App.el('label', null, r.rotulo + (r.formula ? '<br><span class="formula">' + r.formula + '</span>' : ''));
     linha.appendChild(lab);
@@ -113,9 +114,23 @@ App.validar = async function (calcular, url, ignorar) {
   return `${n} comparações, ${rel.length} divergências` + (rel.length ? '\n' + rel.slice(0, 60).join('\n') : '');
 };
 
-// valores salvos por tela (os últimos dados digitados ficam no aparelho)
+// valores salvos por tela. Verificação rápida: ficam no aparelho (último uso).
+// Dentro de um projeto (App.ctx): vêm da etapa do projeto e voltam para ela.
+App.ctx = null;   // { entradas: {}, abas: {} } quando a tela é aberta por um projeto
 App.estado = function (chave, padrao) {
+  if (App.ctx) return Object.assign({}, padrao, App.ctx.entradas || {});
   let s = null; try { s = JSON.parse(localStorage.getItem('v:' + chave)); } catch (e) { }
   return Object.assign({}, padrao, s || {});
 };
-App.guardar = function (chave, v) { localStorage.setItem('v:' + chave, JSON.stringify(v)); };
+App.guardar = function (chave, v) {
+  if (App.ctx) { App.ctx.entradas = Object.assign({}, v); App.ctx.alterado = true; if (App.ctx.aoMudar) App.ctx.aoMudar(); return; }
+  localStorage.setItem('v:' + chave, JSON.stringify(v));
+};
+App.aba = function (chave, padrao) {
+  if (App.ctx) return (App.ctx.abas && App.ctx.abas[chave]) || padrao;
+  return localStorage.getItem(chave) || padrao;
+};
+App.setAba = function (chave, valor) {
+  if (App.ctx) { App.ctx.abas = App.ctx.abas || {}; App.ctx.abas[chave] = valor; return; }
+  localStorage.setItem(chave, valor);
+};

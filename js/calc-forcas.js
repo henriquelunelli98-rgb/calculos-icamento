@@ -80,12 +80,12 @@
       const pad = { C5: 1000, C6: 45, C7: 3, C18: 2500, C19: 432.47, C20: 374.46, C29: 2500, C30: 374, C31: 806, C39: 500, C40: 1000, C41: 100, C51: 200, C52: 1200, C53: 300,
         C63: 100, C64: 300, C65: 1200, C75: 100, C76: 500, C77: 60, C86: 1000, C87: 30, C96: 866, C97: 500, C106: 1000, C107: 60, C108: 2, C118: 1000, C119: 45, C120: 60, C131: 1000, C132: 20, C133: 0 };
       const v = App.estado('forcas', pad);
-      let aba = localStorage.getItem('forcasAba') || 'A';
+      let aba = App.aba('forcasAba', 'A');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), mudou = () => { App.guardar('forcas', v); desenhar(); };
         const abas = App.el('div', { class: 'abas' });
-        BLOCOS.forEach(b => { const bt = App.el('button', b.k === aba ? { class: 'ativa' } : null, b.t.split(')')[0] + ') ' + b.t.split(')')[1].split(':')[0].trim()); bt.onclick = () => { aba = b.k; localStorage.setItem('forcasAba', b.k); desenhar(); }; abas.appendChild(bt); });
+        BLOCOS.forEach(b => { const bt = App.el('button', b.k === aba ? { class: 'ativa' } : null, b.t.split(')')[0] + ') ' + b.t.split(')')[1].split(':')[0].trim()); bt.onclick = () => { aba = b.k; App.setAba('forcasAba', b.k); desenhar(); }; abas.appendChild(bt); });
         tela.appendChild(abas);
         const b = BLOCOS.find(x => x.k === aba);
         App.montarBloco(tela, 'f' + b.k, { titulo: b.t, figura: 'img/forcas-' + b.fig + '.png', campos: b.campos.map(([id, rotulo, un]) => ({ id, rotulo, un })),

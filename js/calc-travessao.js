@@ -123,7 +123,8 @@
           { rotulo: 'Flecha admissível L / ' + c.nFlecha, valor: r.dadm, un: 'mm', tipo: 'base' },
           { rotulo: 'Utilização δ / δadm', valor: r.utilD, tipo: 'util' },
           { rotulo: 'Verificação de flecha', valor: r.verD, tipo: 'verif' },
-          { rotulo: 'Ix necessário para a flecha admissível', valor: r.IxNec, un: 'cm⁴' }] }, v, mudou);
+          { rotulo: 'Ix necessário para a flecha admissível', valor: r.IxNec, un: 'cm⁴' },
+          { tipo: 'html', html: App.desenhoFlecha({ caso: r.n, a: App.N(v.a) / App.N(v.L), d: r.d, dadm: r.dadm, L: App.N(v.L) }) }] }, v, mudou);
         App.montarBloco(tela, 'tvF', { titulo: 'Cisalhamento e von Mises', campos: [], calcular: () => [
           { rotulo: 'Área de cisalhamento Av', valor: r.Av, un: 'cm²', formula: t === 1 ? 'Av = h·tw (alma)' : (t <= 3 ? 'Av = 2·e·H' : (t === 7 ? 'manual' : 'Av = A')) },
           { rotulo: 'Fator de forma k (τ = k·V/Av)', valor: r.k, un: '–' },

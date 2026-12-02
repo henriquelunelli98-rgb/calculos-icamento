@@ -72,13 +72,13 @@
       const pad = { C5: 'SAE 1020', C6: 2000, C7: 1200, C8: 800, C9: 3, C12: 'Tubo quadrado', C14: 'W 200 x 22,5', C15: 100, C16: 150, C17: 6.35, C18: '', C19: '', C20: '', C21: '',
         C25: 'A36', C26: 6.35, C27: 250, C28: 250, C96: 6, C98: 482, C99: 3, C108: 6 };
       const v = App.estado('travessao-x', pad);
-      let aba = localStorage.getItem('txAba') || 'A';
+      let aba = App.aba('txAba', 'A');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), c = App.crit(), mudou = () => { App.guardar('travessao-x', v); desenhar(); };
         const mats = () => App.materiais().map(m => m.nome);
         const abas = App.el('div', { class: 'abas' });
-        [['A', 'Entradas e seção'], ['G', 'Tubo e flecha'], ['H', 'Mesas e soldas'], ['K', 'Cargas e resultado']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; localStorage.setItem('txAba', k); desenhar(); }; abas.appendChild(b); });
+        [['A', 'Entradas e seção'], ['G', 'Tubo e flecha'], ['H', 'Mesas e soldas'], ['K', 'Cargas e resultado']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; App.setAba('txAba', k); desenhar(); }; abas.appendChild(b); });
         tela.appendChild(abas);
         const Bl = (id, titulo, fig, campos, res) => App.montarBloco(tela, id, { titulo, figura: fig, campos, calcular: () => res }, v, mudou);
         if (aba === 'A') {
@@ -112,7 +112,8 @@
             { rotulo: 'σeq = √(σ² + 3·τ²)', valor: r.C73, un: 'MPa' }, { rotulo: 'Utilização von Mises', valor: r.D74, tipo: 'util' }, { rotulo: 'Verificação von Mises', valor: r.C74, tipo: 'verif' },
             { rotulo: 'Esbeltez da parede', valor: r.C75, un: '–', casas: 2, formula: r.sec.esbTxt }, { rotulo: 'Utilização (÷ 0,07·E/fy)', valor: r.D76, tipo: 'util' }, { rotulo: 'Flambagem local da parede', valor: r.C76, tipo: 'verif' },
             { rotulo: 'δ – flecha na ponta (tubo sozinho em Lb)', valor: r.C77, un: 'mm' }, { rotulo: 'δadm = 2·Lb / n', valor: r.C78, un: 'mm', tipo: 'base' },
-            { rotulo: 'Utilização δ', valor: r.D79, tipo: 'util' }, { rotulo: 'Verificação de flecha', valor: r.C79, tipo: 'verif' }]);
+            { rotulo: 'Utilização δ', valor: r.D79, tipo: 'util' }, { rotulo: 'Verificação de flecha', valor: r.C79, tipo: 'verif' },
+            { tipo: 'html', html: App.desenhoFlecha({ caso: 4, d: r.C77, dadm: r.C78, L: r.C31, titulo: 'Braço em balanço a partir do centro (escala exagerada)' }) }]);
         } else if (aba === 'H') {
           Bl('txH', 'H) Seção composta no centro (viga + 2 mesas)', 'img/txp-10.png', [], [
             { rotulo: 'σy das mesas', valor: r.C82, un: 'MPa' }, { rotulo: 'σadm das mesas', valor: r.C83, un: 'MPa', tipo: 'base' },

@@ -9,6 +9,12 @@ $l.Start()
 while ($l.IsListening) {
   $ctx = $l.GetContext()
   $p = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
+  # gravação de imagem gerada no navegador (só PNG, só dentro de img/): POST /__salvar/img/nome.png  corpo = base64
+  if ($ctx.Request.HttpMethod -eq 'POST' -and $p -match '^__salvar/(img/[A-Za-z0-9_\-]+\.png)$') {
+    $rd = New-Object IO.StreamReader($ctx.Request.InputStream); $b64 = $rd.ReadToEnd()
+    [IO.File]::WriteAllBytes((Join-Path $raiz $Matches[1]), [Convert]::FromBase64String($b64))
+    $ctx.Response.StatusCode = 204; $ctx.Response.Close(); continue
+  }
   if ($p -eq '') { $p = 'index.html' }
   $arq = Join-Path $raiz $p
   if ((Test-Path $arq -PathType Leaf) -and ([IO.Path]::GetFullPath($arq)).StartsWith($raiz)) {

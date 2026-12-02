@@ -1,22 +1,67 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v1.0';
-const PROXIMOS = [];
+const VERSAO = 'v2.0';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
+let hashAnterior = location.hash, ignorarProximo = false;
+
+// tela "mãe" de cada rota (botão ←)
+function pai(id) {
+  const p = id.split('/');
+  if (p[0] === 'projeto' && p.length > 2) return 'projeto/' + p[1];
+  if (p[0] === 'projeto') return 'projetos';
+  if (p[0] === 'relatorio') return 'projeto/' + p[1];
+  if (App.modulos.find(x => x.id === id)) return 'verificar';
+  return '';
+}
 
 function rota() {
-  const tela = document.getElementById('tela'), id = location.hash.replace('#', '');
+  if (ignorarProximo) { ignorarProximo = false; return; }
+  // saindo de uma etapa de projeto com alterações não salvas
+  if (App.ctx && App.ctx.alterado && location.hash !== hashAnterior && !confirm('A etapa tem alterações não salvas. Sair mesmo assim?')) {
+    ignorarProximo = true; location.hash = hashAnterior; return;
+  }
+  hashAnterior = location.hash;
+  App.ctx = null;
+  document.body.classList.remove('modo-relatorio');
+  const p = location.hash.replace('#', '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }), id = p.join('/');
+  const tela = document.getElementById('tela');
   tela.innerHTML = ''; window.scrollTo(0, 0);
   const tit = document.getElementById('titulo'), volta = document.getElementById('btVoltar');
-  volta.hidden = !id;
+  volta.hidden = !id; volta.onclick = () => { location.hash = pai(id); };
   if (id === 'config') { tit.textContent = 'Configurações'; telaConfig(tela); return; }
+  if (id === 'verificar') { tit.textContent = 'Verificação rápida'; telaVerificar(tela); return; }
+  if (id === 'projetos') { tit.textContent = 'Projetos'; App.telaProjetos(tela); return; }
+  if (id === 'relatorios') { tit.textContent = 'Relatórios'; App.telaRelatorios(tela); return; }
+  if (p[0] === 'projeto' && p.length === 2) { tit.textContent = 'Projeto ' + p[1]; App.telaProjeto(tela, p[1]); return; }
+  if (p[0] === 'projeto' && p[2] === 'novo') { tit.textContent = 'Nova etapa'; App.telaEtapa(tela, p[1], p[3], null); return; }
+  if (p[0] === 'projeto' && p[2] === 'etapa') { tit.textContent = 'Etapa do projeto'; App.telaEtapa(tela, p[1], null, p[3]); return; }
+  if (p[0] === 'relatorio') { tit.textContent = 'Relatório ' + p[1]; App.telaRelatorio(tela, p[1], p[2]); return; }
   const m = App.modulos.find(x => x.id === id);
   if (m) { tit.textContent = m.titulo; m.abrir(tela); return; }
-  tit.textContent = 'Cálculos de Içamento';
+  tit.textContent = 'HL Engenharia';
+  telaInicial(tela);
+}
+App.rota = rota;
+
+function telaInicial(tela) {
+  const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p>Cálculos de dispositivos de içamento</p>');
+  tela.appendChild(cab);
+  const nProj = Object.keys(App.proj.todos()).length;
+  const ops = [
+    ['verificar', 'Verificação rápida', 'Calcular e conferir sem vincular a projeto. Os últimos valores ficam salvos.', '⚡'],
+    ['projetos', 'Projetos', 'Estudo de caso: abra pelo código do projeto, salve cada etapa de cálculo e gere o memorial.' + (nProj ? ` (${nProj} salvo${nProj > 1 ? 's' : ''})` : ''), '📁'],
+    ['relatorios', 'Relatórios', 'Memoriais emitidos por revisão, impressão em PDF e backup dos projetos.', '📄'],
+  ];
+  const g = App.el('div', { class: 'inicio-ops' });
+  ops.forEach(([h, t, d, ic]) => g.appendChild(App.el('a', { class: 'op', href: '#' + h }, `<span class="op-ic">${ic}</span><span><b>${t}</b><small>${d}</small></span>`)));
+  tela.appendChild(g);
+}
+
+function telaVerificar(tela) {
   const g = App.el('div', { class: 'grade' });
   App.modulos.forEach(m => { const a = App.el('a', { class: 'modulo', href: '#' + m.id }, `<b>${m.titulo}</b><small>${m.desc}</small>`); g.appendChild(a); });
-  PROXIMOS.forEach(([t, d]) => g.appendChild(App.el('div', { class: 'modulo breve' }, `<b>${t}</b><small>${d || ''} · em breve</small>`)));
   tela.appendChild(g);
+  tela.appendChild(App.el('p', { class: 'nota' }, 'Para guardar o cálculo num projeto e gerar relatório, use Projetos na tela inicial.'));
 }
 
 function telaConfig(tela) {
@@ -59,6 +104,13 @@ function telaConfig(tela) {
   cr.appendChild(rest);
   tela.appendChild(cr);
 
+  // relatórios
+  const rp = App.el('section', { class: 'cartao' }, '<h2>Relatórios</h2>');
+  const lr = App.el('div', { class: 'campo campo-txt' }, '<label>Responsável técnico (padrão dos projetos novos)</label>');
+  const ir = App.el('input', { type: 'text' }); ir.value = c.responsavel || 'Eng. Henrique Lunelli';
+  ir.onchange = () => { c.responsavel = ir.value; App.salvarCfg(); };
+  lr.appendChild(ir); rp.appendChild(lr); tela.appendChild(rp);
+
   // materiais
   const mt = App.el('section', { class: 'cartao' }, '<h2>Materiais</h2>');
   let h = '<div class="rolagem"><table class="tabela"><thead><tr><th>Material</th><th>σr</th><th>σy</th><th>σadm</th><th>τadm</th></tr></thead><tbody>';
@@ -78,7 +130,6 @@ function telaConfig(tela) {
   App.dados = await (await fetch('dados/dados.json')).json();
   App.carregarCfg(); App.aplicarAparencia();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', App.aplicarAparencia);
-  document.getElementById('btVoltar').onclick = () => { location.hash = ''; };
   document.getElementById('btConfig').onclick = () => { location.hash = 'config'; };
   window.addEventListener('hashchange', rota);
   rota();

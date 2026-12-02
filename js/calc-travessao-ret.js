@@ -71,7 +71,8 @@
       { rotulo: 'Esbeltez da parede', valor: g(cs[15]), un: '–', casas: 1, formula: sec.esbTxt }, { rotulo: 'Utilização (÷ 0,07·E/fy)', valor: g(cs[17]), tipo: 'util' }, { rotulo: 'Flambagem local da parede', valor: g(cs[16]), tipo: 'verif' },
       { rotulo: 'δ – flecha na ponta', valor: g(cs[18]), un: 'mm' }, { rotulo: 'δadm = 2·L / n', valor: g(cs[19]), un: 'mm', tipo: 'base' },
       { rotulo: 'Utilização δ', valor: g(cs[21]), tipo: 'util' }, { rotulo: 'Verificação de flecha', valor: g(cs[20]), tipo: 'verif' },
-      { rotulo: 'Ix necessário para a flecha', valor: g(cs[22]), un: 'cm⁴' }];
+      { rotulo: 'Ix necessário para a flecha', valor: g(cs[22]), un: 'cm⁴' },
+      { tipo: 'html', html: App.desenhoFlecha({ caso: 4, d: g(cs[18]), dadm: g(cs[19]), L: L ? r.C41 : r.C42, titulo: (L ? 'Longarina' : 'Viga central') + ': balanço a partir do apoio (escala exagerada)' }) }];
   };
 
   App.travessaoRetInterno = { calcular };
@@ -82,12 +83,12 @@
         C15: 'Tubo retangular', C17: 'W 200 x 22,5', C18: 100, C19: 150, C20: 6.35, C21: '', C22: '', C23: '', C24: '',
         C28: 'Tubo retangular', C30: 'W 250 x 25,3', C31: 100, C32: 200, C33: 6.35, C34: '', C35: '', C36: '', C37: '' };
       const v = App.estado('travessao-ret', pad);
-      let aba = localStorage.getItem('trAba') || 'A';
+      let aba = App.aba('trAba', 'A');
       const desenhar = () => {
         const y = window.scrollY; tela.innerHTML = '';
         const r = calcular(v), c = App.crit(), mudou = () => { App.guardar('travessao-ret', v); desenhar(); };
         const abas = App.el('div', { class: 'abas' });
-        [['A', 'Entradas e seções'], ['G', 'Longarinas'], ['H', 'Viga central'], ['I', 'Cargas e resultado']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; localStorage.setItem('trAba', k); desenhar(); }; abas.appendChild(b); });
+        [['A', 'Entradas e seções'], ['G', 'Longarinas'], ['H', 'Viga central'], ['I', 'Cargas e resultado']].forEach(([k, t]) => { const b = App.el('button', k === aba ? { class: 'ativa' } : null, t); b.onclick = () => { aba = k; App.setAba('trAba', k); desenhar(); }; abas.appendChild(b); });
         tela.appendChild(abas);
         const Bl = (id, titulo, fig, campos, res) => App.montarBloco(tela, id, { titulo, figura: fig, campos, calcular: () => res }, v, mudou);
         if (aba === 'A') {
