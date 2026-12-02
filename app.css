@@ -140,3 +140,19 @@ main { flex: 1; padding: .8rem; max-width: 900px; width: 100%; margin: 0 auto; }
   .relatorio { padding: 0; border-radius: 0; }
   @page { size: A4; margin: 14mm 12mm; }
 }
+
+/* ---------- linhas de resultado: valor | unidade | % da referência ---------- */
+:root { --obtido-fundo: #d9f2e1; --obtido-texto: #0b5a2a; }
+:root[data-tema="escuro"] { --obtido-fundo: #1f4a30; --obtido-texto: #b9f0cb; }
+.campo.res, .campo.base { grid-template-columns: 1fr 7rem 3rem 3.6rem; }
+.campo .pct { text-align: center; font-weight: 700; font-size: .85rem; padding: .4rem .15rem; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.campo .pct:empty { padding: 0; }
+.campo .pct.ok { background: var(--ok-fundo); color: var(--ok-texto); }
+.campo .pct.nok { background: var(--nok-fundo); color: var(--nok-texto); }
+.campo.obtido label { font-weight: 700; }
+.campo.obtido .val { background: var(--obtido-fundo); color: var(--obtido-texto); font-weight: 700; }
+@media (max-width: 420px) { .campo.res, .campo.base { grid-template-columns: 1fr 5.8rem 2.4rem 3.1rem; gap: .3rem; } .campo .val { padding: .4rem .35rem; } }
+.rel-tab tr.obtido td.num .v { background: #d9f2e1; color: #0b5a2a; font-weight: 700; padding: 0 .3rem; }
+.rel-pct { display: inline-block; min-width: 2.8em; text-align: center; font-weight: 700; border-radius: 4px; padding: 0 .25rem; margin-left: .3rem; }
+.rel-pct.ok { background: #c6efce; color: #006100; }
+.rel-pct.nok { background: #ffc7ce; color: #9c0006; }

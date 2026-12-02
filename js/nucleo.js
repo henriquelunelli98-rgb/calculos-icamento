@@ -73,11 +73,11 @@ App.montarBloco = function (cont, chave, def, valores, aoMudar) {
   });
   card.appendChild(entradas);
   const saida = App.el('div');
-  def.calcular(valores).forEach(r => {
+  App.agruparUtil(def.calcular(valores)).forEach(r => {
     if (r.tipo === 'titulo') { saida.appendChild(App.el('h2', { style: 'margin-top:.8rem' }, r.rotulo)); return; }
     if (r.tipo === 'nota') { saida.appendChild(App.el('p', { class: 'nota' }, r.rotulo)); return; }
     if (r.tipo === 'html') { if (r.html) saida.appendChild(App.el('div', { class: 'desenho' }, r.html)); return; }
-    const linha = App.el('div', { class: 'campo ' + (r.tipo === 'base' ? 'base' : 'res') });
+    const linha = App.el('div', { class: 'campo ' + (r.tipo === 'base' ? 'base' : 'res') + (r.obtido ? ' obtido' : '') });
     const lab = App.el('label', null, r.rotulo + (r.formula ? '<br><span class="formula">' + r.formula + '</span>' : ''));
     linha.appendChild(lab);
     let txt = r.tipo === 'util' ? App.pct(r.valor) : App.fmt(r.valor, r.casas);
@@ -86,10 +86,48 @@ App.montarBloco = function (cont, chave, def, valores, aoMudar) {
     if (r.tipo === 'util' && isFinite(r.valor) && r.valor !== '') v.classList.add(r.valor <= 1 ? 'ok' : 'nok');
     linha.appendChild(v);
     linha.appendChild(App.el('span', { class: 'un' }, r.un || ''));
+    // coluna da utilização (obtido ÷ referência), na linha do valor obtido
+    const p = App.el('span', { class: 'pct' }, r.pct !== undefined ? App.pct(r.pct) : '');
+    if (r.pct !== undefined && r.pct !== '' && isFinite(r.pct)) p.classList.add(r.pct <= 1 ? 'ok' : 'nok');
+    linha.appendChild(p);
     saida.appendChild(linha);
   });
   card.appendChild(saida);
   cont.appendChild(card);
+};
+
+// ---------- utilização na mesma linha do valor obtido ----------
+// Cada linha 'util' (obtido ÷ referência) é juntada à linha do valor obtido (fica verde, com a % ao lado)
+// e a referência (amarela) é posta acima do obtido. Opções na linha util:
+//   de: 'rótulo do obtido' (quando a regra automática não acerta) · solta: true (mantém a linha separada)
+//   semMover: true (não reposiciona a referência)
+App.agruparUtil = function (linhas) {
+  const L = linhas.slice(), num = x => typeof x === 'number' && isFinite(x);
+  const ehValor = r => r && !['titulo', 'nota', 'html', 'verif', 'util', 'base'].includes(r.tipo);
+  for (let i = 0; i < L.length; i++) {
+    const u = L[i];
+    if (!u || u.tipo !== 'util' || u.solta) continue;
+    let ini = i; while (ini > 0 && L[ini - 1].tipo !== 'titulo') ini--;   // início da seção
+    let base = -1; for (let k = i - 1; k >= ini; k--) if (L[k].tipo === 'base') { base = k; break; }
+    let ob = -1;
+    if (u.de) { for (let k = i - 1; k >= 0; k--) if (L[k].rotulo === u.de) { ob = k; break; } }
+    else {
+      // valor obtido = linha de valor mais próxima acima; se a unidade dela não for a da referência
+      // e a seguinte for, fica com a seguinte (ex.: σ em kgf/mm² logo abaixo de σ em MPa)
+      const unB = base >= 0 ? L[base].un : null, cand = [];
+      for (let k = i - 1; k >= ini && cand.length < 2; k--) if (ehValor(L[k]) && L[k].pct === undefined && (num(L[k].valor) || typeof L[k].valor === 'string')) cand.push(k);
+      if (cand.length) ob = (unB && L[cand[0]].un !== unB && cand[1] !== undefined && L[cand[1]].un === unB) ? cand[1] : cand[0];
+    }
+    if (ob < 0) continue;
+    const o = L[ob] = Object.assign({}, L[ob], { pct: u.valor, obtido: true });
+    if (u.formula) o.formula = (o.formula ? o.formula + ' · ' : '') + u.formula;
+    L.splice(i, 1); i--;
+    if (u.ref) {   // referência explícita logo acima do obtido
+      const ant = L[ob - 1];
+      if (!(ant && ant.tipo === 'base' && ant.valor === u.ref.valor)) { L.splice(ob, 0, Object.assign({ tipo: 'base' }, u.ref)); i++; }
+    } else if (base > ob && !u.semMover) { const [b] = L.splice(base, 1); L.splice(ob, 0, b); }
+  }
+  return L;
 };
 
 // ---------- validação contra a planilha (ferramentas/referencia_*.json gerado por cenarios.ps1) ----------

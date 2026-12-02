@@ -49,7 +49,7 @@
         const sig = (FN !== '' && p.A > 0) ? FN / p.A : '';
         R('σ = F / A', sig, 'MPa');
         R('σ = F / A (kgf/mm²)', sig === '' ? '' : v.F / p.A, 'kgf/mm²', 'res', null, 3);
-        R('Utilização σ / σadm', sig === '' ? '' : sig / m.sadm, '', 'util');
+        out.push({ rotulo: 'Utilização σ / σadm', valor: sig === '' ? '' : sig / m.sadm, tipo: 'util', de: 'σ = F / A', ref: { rotulo: 'σadm = σy / FS', valor: m.sadm, un: 'MPa' } });
         R('Verificação (σ ≤ σadm)', sig === '' ? 'Informe F' : (sig <= m.sadm ? 'OK' : 'NÃO PASSA'), '', 'verif');
         R('Área mínima = F / σadm', FN === '' ? '' : FN / m.sadm, 'mm²');
 

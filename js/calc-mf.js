@@ -62,7 +62,7 @@
     L.push({ rotulo: 'Massa', valor: x.massa, un: 'kg/m', casas: 2, formula: obs || null });
     L.push({ rotulo: 'Wx', valor: x.Wx, un: 'cm³', casas: 1 });
     L.push({ rotulo: 'σ = MF / Wx', valor: x.sig, un: 'MPa', casas: 1 });
-    L.push({ rotulo: 'Utilização σ / σadm', valor: x.util, tipo: 'util' });
+    L.push({ rotulo: 'Utilização σ / σadm', valor: x.util, tipo: 'util', ref: { rotulo: 'σadm = TR / FS', valor: r.sadm, un: 'MPa' } });
     L.push({ rotulo: 'δ – flecha com este perfil', valor: x.d, un: 'mm' });
     L.push({ rotulo: 'Ix', valor: x.Ix, un: 'cm⁴', casas: 1, formula: 'folga ' + Math.round(x.folga * 100) + ' % sobre o Ix necessário' });
     return L;

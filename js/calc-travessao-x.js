@@ -109,8 +109,8 @@
             { rotulo: 'Wx necessário = M1 / σadm', valor: r.C69, un: 'cm³' },
             { rotulo: 'τ = k · V / Av', valor: r.C70, un: 'MPa' }, { rotulo: 'τadm', valor: r.C71, un: 'MPa', tipo: 'base' },
             { rotulo: 'Utilização τ', valor: r.D72, tipo: 'util' }, { rotulo: 'Verificação de cisalhamento', valor: r.C72, tipo: 'verif' },
-            { rotulo: 'σeq = √(σ² + 3·τ²)', valor: r.C73, un: 'MPa' }, { rotulo: 'Utilização von Mises', valor: r.D74, tipo: 'util' }, { rotulo: 'Verificação von Mises', valor: r.C74, tipo: 'verif' },
-            { rotulo: 'Esbeltez da parede', valor: r.C75, un: '–', casas: 2, formula: r.sec.esbTxt }, { rotulo: 'Utilização (÷ 0,07·E/fy)', valor: r.D76, tipo: 'util' }, { rotulo: 'Flambagem local da parede', valor: r.C76, tipo: 'verif' },
+            { rotulo: 'σeq = √(σ² + 3·τ²)', valor: r.C73, un: 'MPa' }, { rotulo: 'Utilização von Mises', valor: r.D74, tipo: 'util', ref: { rotulo: 'σadm = σy / FS', valor: r.C66, un: 'MPa' } }, { rotulo: 'Verificação von Mises', valor: r.C74, tipo: 'verif' },
+            { rotulo: 'Esbeltez da parede', valor: r.C75, un: '–', casas: 2, formula: r.sec.esbTxt }, { rotulo: 'Utilização (÷ 0,07·E/fy)', valor: r.D76, tipo: 'util', ref: { rotulo: 'Referência da % = 0,07·E/fy', valor: typeof r.D76 === 'number' ? r.C75 / r.D76 : '', un: '–', casas: 1 } }, { rotulo: 'Flambagem local da parede', valor: r.C76, tipo: 'verif' },
             { rotulo: 'δ – flecha na ponta (tubo sozinho em Lb)', valor: r.C77, un: 'mm' }, { rotulo: 'δadm = 2·Lb / n', valor: r.C78, un: 'mm', tipo: 'base' },
             { rotulo: 'Utilização δ', valor: r.D79, tipo: 'util' }, { rotulo: 'Verificação de flecha', valor: r.C79, tipo: 'verif' },
             { tipo: 'html', html: App.desenhoFlecha({ caso: 4, d: r.C77, dadm: r.C78, L: r.C31, titulo: 'Braço em balanço a partir do centro (escala exagerada)' }) }]);
@@ -124,15 +124,15 @@
             { id: 'C96', rotulo: 'zp – perna do filete mesa × viga', un: 'mm' }, { id: 'C98', rotulo: 'FEXX – resistência do metal de solda', un: 'MPa' },
             { id: 'C99', rotulo: 'Nd – fator de projeto BTH-1 (A 2,0 · B 3,0)', un: '–' }], [
             { rotulo: 'T = M3 / (H + tp)', valor: r.C91, un: 'N', casas: 0 }, { rotulo: 'σ na mesa = T / (bp·tp)', valor: r.C92, un: 'MPa' },
-            { rotulo: 'Utilização', valor: r.D93, tipo: 'util' }, { rotulo: 'Verificação da mesa', valor: r.C93, tipo: 'verif' },
-            { rotulo: 'Aba livre = ((bp − B)/2) / tp', valor: r.C94, un: '–', formula: 'limite 0,56·√(E/fy) = ' + App.fmt(r.limAba, 1) }, { rotulo: 'Utilização', valor: r.D95, tipo: 'util' }, { rotulo: 'Verificação da aba livre', valor: r.C95, tipo: 'verif' },
+            { rotulo: 'Utilização', valor: r.D93, tipo: 'util', ref: { rotulo: 'σadm das mesas', valor: r.C83, un: 'MPa' } }, { rotulo: 'Verificação da mesa', valor: r.C93, tipo: 'verif' },
+            { rotulo: 'Aba livre = ((bp − B)/2) / tp', valor: r.C94, un: '–', formula: 'limite 0,56·√(E/fy) = ' + App.fmt(r.limAba, 1) }, { rotulo: 'Utilização', valor: r.D95, tipo: 'util', ref: { rotulo: 'Limite 0,56·√(E/fy)', valor: r.limAba, un: '–', casas: 1 } }, { rotulo: 'Verificação da aba livre', valor: r.C95, tipo: 'verif' },
             { rotulo: 'Conferência zp ≤ menor espessura', valor: r.C97, tipo: 'verif' },
             { rotulo: 'Fv adm da solda = 0,6·FEXX / (1,2·Nd)', valor: r.C100, un: 'MPa', tipo: 'base' },
             { rotulo: 'Lw – solda longitudinal por borda = ap − s0', valor: r.C101, un: 'mm', casas: 0 }, { rotulo: 'Comprimento de solda = 2·Lw + transversal', valor: r.C102, un: 'mm', casas: 0 },
-            { rotulo: 'fw = T / (comprimento · 0,707 · zp)', valor: r.C103, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D104, tipo: 'util' }, { rotulo: 'Verificação da solda das mesas', valor: r.C104, tipo: 'verif' },
+            { rotulo: 'fw = T / (comprimento · 0,707 · zp)', valor: r.C103, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D104, tipo: 'util', ref: { rotulo: 'Fv adm da solda', valor: r.C100, un: 'MPa' } }, { rotulo: 'Verificação da solda das mesas', valor: r.C104, tipo: 'verif' },
             { rotulo: 'Lw mínimo por borda', valor: r.C105, un: 'mm', casas: 0, formula: 'ap mínimo ≈ ' + App.fmt(r.apMin, 0) + ' mm' }]);
           Bl('txJ', 'J) Cortante do meio-braço na lateral da viga passante', null, [{ id: 'C108', rotulo: 'zc – perna do filete do topo do meio-braço', un: 'mm' }], [
-            { rotulo: 'fv = Vr / (2·H·0,707·zc)', valor: r.C109, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D110, tipo: 'util' }, { rotulo: 'Verificação da solda de cortante', valor: r.C110, tipo: 'verif' }]);
+            { rotulo: 'fv = Vr / (2·H·0,707·zc)', valor: r.C109, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D110, tipo: 'util', ref: { rotulo: 'Fv adm da solda', valor: r.C100, un: 'MPa' } }, { rotulo: 'Verificação da solda de cortante', valor: r.C110, tipo: 'verif' }]);
         } else {
           Bl('txK', 'K) Cargas para olhais, pinos e acessórios', null, [], [
             { rotulo: 'Olhal / manilha CENTRAL – carga de trabalho', valor: r.C113, un: 'kg', formula: 'capacidade + vigas + mesas · use na tela Cisalhamento do pino (ela aplica ψ)' },

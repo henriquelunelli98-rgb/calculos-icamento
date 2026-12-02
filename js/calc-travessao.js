@@ -133,7 +133,7 @@
           { rotulo: 'Utilização τmáx / τadm', valor: r.utilT, tipo: 'util' },
           { rotulo: 'Verificação de cisalhamento', valor: r.verT, tipo: 'verif' },
           { rotulo: 'σeq = √(σmáx² + 3·τmáx²)', valor: r.seq, un: 'MPa' },
-          { rotulo: 'Utilização σeq / σadm', valor: r.utilEq, tipo: 'util' },
+          { rotulo: 'Utilização σeq / σadm', valor: r.utilEq, tipo: 'util', ref: { rotulo: 'σadm = σy / FS', valor: r.sadm, un: 'MPa' } },
           { rotulo: 'Verificação von Mises', valor: r.verEq, tipo: 'verif' }] }, v, mudou);
         App.montarBloco(tela, 'tvG', { titulo: 'Verificação geral', campos: [], calcular: () => [
           { rotulo: 'Resultado', valor: r.geral, tipo: 'verif' },

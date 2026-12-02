@@ -90,7 +90,8 @@
           { rotulo: 'Fa – tensão admissível de compressão', valor: r.C33, un: 'MPa', tipo: 'base' },
           { rotulo: 'Pa = Fa · A', valor: r.C34, un: 'N', casas: 0 },
           { rotulo: 'Pa em kgf', valor: r.C35, un: 'kgf', casas: 0, tipo: 'base' },
-          { rotulo: 'Utilização P / Pa', valor: r.C36, tipo: 'util' },
+          { rotulo: 'P – força de compressão (sem majorar)', valor: r.C16, un: 'N', casas: 0 },
+          { rotulo: 'Utilização P / Pa', valor: r.C36, tipo: 'util', ref: { rotulo: 'Pa – carga admissível', valor: r.C34, un: 'N', casas: 0 } },
           { rotulo: 'Esbeltez (λ ≤ 120)', valor: r.C37, tipo: 'verif' },
           { rotulo: 'Verificação (P ≤ Pa)', valor: r.C38, tipo: 'verif' }] }, v, mudou);
         App.montarBloco(tela, 'flD', { titulo: 'D) ABNT NBR 8800 / AISC 360 (estruturas)', campos: [
@@ -101,7 +102,7 @@
           { rotulo: 'Nc,Rd = χ·Q·A·fy / 1,10', valor: r.C47, un: 'N', casas: 0 },
           { rotulo: 'Nc,Rd em kgf', valor: r.C48, un: 'kgf', casas: 0, tipo: 'base' },
           { rotulo: 'Nsd = γf · P', valor: r.C49, un: 'N', casas: 0 },
-          { rotulo: 'Utilização Nsd / Nc,Rd', valor: r.C50, tipo: 'util' },
+          { rotulo: 'Utilização Nsd / Nc,Rd', valor: r.C50, tipo: 'util', ref: { rotulo: 'Nc,Rd – resistência de cálculo', valor: r.C47, un: 'N', casas: 0 } },
           { rotulo: 'Esbeltez (λ ≤ 200)', valor: r.C51, tipo: 'verif' },
           { rotulo: 'Verificação (Nsd ≤ Nc,Rd)', valor: r.C52, tipo: 'verif' },
           { rotulo: 'AISC 360 (ASD): Pa = χ·A·fy / 1,67', valor: r.C53, un: 'kgf', casas: 0, formula: 'compare com a carga SEM majorar' }] }, v, mudou);
@@ -113,7 +114,8 @@
           { rotulo: 'χ = 1 / (Φ + √(Φ² − λ̄²)) ≤ 1', valor: r.C62, un: '–', casas: 3 },
           { rotulo: 'Nb,Rd = χ·A·fy / γM1', valor: r.C63, un: 'N', casas: 0 },
           { rotulo: 'Nb,Rd em kgf', valor: r.C64, un: 'kgf', casas: 0, tipo: 'base' },
-          { rotulo: 'Utilização γf·P / Nb,Rd', valor: r.C65, tipo: 'util' },
+          { rotulo: 'Nsd = γf · P', valor: r.C49, un: 'N', casas: 0 },
+          { rotulo: 'Utilização γf·P / Nb,Rd', valor: r.C65, tipo: 'util', ref: { rotulo: 'Nb,Rd – resistência de cálculo', valor: r.C63, un: 'N', casas: 0 } },
           { rotulo: 'Verificação (γf·P ≤ Nb,Rd)', valor: r.C66, tipo: 'verif' },
           { tipo: 'nota', rotulo: 'a: tubo laminado a quente · c: tubo formado a frio e barra maciça · b: cantoneira · perfil I: a/b (eixo forte), b/c (eixo fraco). Não coberto: flambagem lateral com torção, flambagem local de chapas, flexo-compressão e torção de seções abertas.' }] }, v, mudou);
         window.scrollTo(0, y);

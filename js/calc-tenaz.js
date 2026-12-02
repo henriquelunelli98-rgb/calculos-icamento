@@ -77,7 +77,7 @@
           { rotulo: 'Wn = t·(Hb³ − dh³) / (6·Hb)', valor: r.C33, un: 'mm³', casas: 0 }, { rotulo: 'σ = M / Wn', valor: r.C34, un: 'MPa' },
           { rotulo: 'σadm = σy / FS', valor: r.C35, un: 'MPa', tipo: 'base' }, { rotulo: 'Utilização', valor: r.uBraco, tipo: 'util' }, { rotulo: 'Verificação de flexão do braço', valor: r.C36, tipo: 'verif' },
           { rotulo: 'Hb mínimo (sem o furo)', valor: r.C37, un: 'mm', casas: 0 },
-          { rotulo: 'σb – esmagamento no furo = R / (dh·t)', valor: r.C38, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D39, tipo: 'util' }, { rotulo: 'Verificação de esmagamento', valor: r.C39, tipo: 'verif' }]);
+          { rotulo: 'σb – esmagamento no furo = R / (dh·t)', valor: r.C38, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D39, tipo: 'util', ref: { rotulo: 'σadm = σy / FS', valor: r.C35, un: 'MPa' } }, { rotulo: 'Verificação de esmagamento', valor: r.C39, tipo: 'verif' }]);
         Bl('tzE', 'E) Pino central', null, [
           { id: 'C42', rotulo: 'Material do pino', tipo: 'lista', opcoes: mats }, { id: 'C43', rotulo: 'd – diâmetro do pino', un: 'mm' }, { id: 'C44', rotulo: 'n – planos de corte', un: '–' }], [
           { rotulo: 'τ = R / (n·π·d²/4)', valor: r.C45, un: 'MPa', formula: r.dMin !== '' ? 'd mínimo = ' + App.fmt(r.dMin, 1) + ' mm' : '' },
@@ -85,7 +85,7 @@
         Bl('tzF', 'F) Elos superiores', null, [
           { id: 'C50', rotulo: 'Nº de chapas por elo', un: '–' }, { id: 'C51', rotulo: 'te – espessura de cada chapa', un: 'mm' },
           { id: 'C52', rotulo: 'we – largura no furo', un: 'mm' }, { id: 'C53', rotulo: 'de – furo do elo', un: 'mm' }], [
-          { rotulo: 'σ = T / (nº·(we − de)·te)', valor: r.C54, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D55, tipo: 'util' }, { rotulo: 'Verificação do elo', valor: r.C55, tipo: 'verif' },
+          { rotulo: 'σ = T / (nº·(we − de)·te)', valor: r.C54, un: 'MPa' }, { rotulo: 'Utilização', valor: r.D55, tipo: 'util', ref: { rotulo: 'σadm = σy / FS', valor: r.C35, un: 'MPa' } }, { rotulo: 'Verificação do elo', valor: r.C55, tipo: 'verif' },
           { tipo: 'nota', rotulo: 'Pinos e olhais dos elos: use a tela Cisalhamento do pino com a carga T.' }]);
         Bl('tzG', 'G) Garras (pressão de contato)', null, [{ id: 'C58', rotulo: 'Ac – área de contato de cada garra', un: 'mm²' }], [
           { rotulo: 'p = N / Ac', valor: r.C59, un: 'MPa', formula: 'compare com a pressão que a peça aceita sem marcar' },

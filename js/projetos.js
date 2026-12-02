@@ -36,7 +36,9 @@
         const f = lab && lab.querySelector('.formula');
         const rot = lab ? [...lab.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() : '';
         const val = el.querySelector('.val');
+        const pc = el.querySelector('.pct');
         c.linhas.push({ rot, formula: f ? f.textContent.trim() : '', val: val ? val.textContent.trim() : '', un: un ? un.textContent.trim() : '',
+          pct: pc ? pc.textContent.trim() : '', pctCls: pc && pc.classList.contains('nok') ? 'nok' : (pc && pc.classList.contains('ok') ? 'ok' : ''), obt: el.classList.contains('obtido'),
           cls: el.classList.contains('base') ? 'base' : (val && val.classList.contains('ok') ? 'ok' : (val && val.classList.contains('nok') ? 'nok' : '')) });
       });
       if (c.titulo || c.entradas.length || c.linhas.length) cards.push(c);
@@ -61,7 +63,8 @@
     let nok = false, rev = false, ok = false, umax = null;
     cards.forEach(c => c.linhas.forEach(l => {
       if (!l.val) return;
-      if (l.cls === 'nok') nok = true;
+      if (l.cls === 'nok' || l.pctCls === 'nok') nok = true;
+      if (l.pct) { const m2 = /^(-?[\d.]+(?:,\d+)?) %$/.exec(l.pct); if (m2) { const u2 = parseFloat(m2[1].replace(/\./g, '').replace(',', '.')); if (isFinite(u2) && (umax === null || u2 > umax)) umax = u2; } }
       if (l.cls === 'ok') ok = true;
       if (/^(ERRO|REVISAR DADOS|VERIFICAR|Informe|Confira|Selecione|Preencha)/.test(l.val)) rev = true;
       const m = /^(-?[\d.]+(?:,\d+)?) %$/.exec(l.val); if (m) { const u = parseFloat(m[1].replace(/\./g, '').replace(',', '.')); if (isFinite(u) && (umax === null || u > umax)) umax = u; }
@@ -260,7 +263,7 @@
             if (l.sub) h += `<tr><th colspan="2">${esc(l.sub)}</th></tr>`;
             else if (l.nota) h += `<tr><td colspan="2" class="rel-nota">${esc(l.nota)}</td></tr>`;
             else if (l.html) h += `<tr><td colspan="2">${l.html}</td></tr>`;
-            else h += `<tr class="${l.cls}"><td>${esc(l.rot)}${l.formula ? `<br><span class="formula">${esc(l.formula)}</span>` : ''}</td><td class="num"><span class="v">${esc(l.val)}</span> ${esc(l.un)}</td></tr>`;
+            else h += `<tr class="${l.cls}${l.obt ? ' obtido' : ''}"><td>${esc(l.rot)}${l.formula ? `<br><span class="formula">${esc(l.formula)}</span>` : ''}</td><td class="num"><span class="v">${esc(l.val)}</span> ${esc(l.un)}${l.pct ? ` <span class="rel-pct ${l.pctCls}">${esc(l.pct)}</span>` : ''}</td></tr>`;
           });
           h += '</table>';
         }
