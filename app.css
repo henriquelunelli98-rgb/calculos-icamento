@@ -187,3 +187,16 @@ main.inicio > *:not(.inicio-fundo) { position: relative; z-index: 1; }
 main.inicio .op { background: color-mix(in srgb, var(--cartao) 72%, transparent); backdrop-filter: blur(1.5px); }
 main.inicio .inicio-logo { margin-bottom: 9.5rem; }
 @media (min-width: 700px) { .inicio-fundo { top: 120px; width: 620px; } main.inicio .inicio-logo { margin-bottom: 11rem; } }
+
+/* ---------- tabelas de consulta ---------- */
+.cons-rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cons-tab { border-collapse: collapse; font-size: .8rem; min-width: 100%; }
+.cons-tab td { border: 1px solid var(--borda); padding: .25rem .4rem; white-space: nowrap; text-align: center; vertical-align: middle; }
+.cons-tab td[data-al="d"] { text-align: right; }
+.cons-tab td[data-b] { font-weight: 700; }
+.cons-tab td:empty { border-color: transparent; }
+.cons-tab .cons-achado { outline: 3px solid #f2b705; outline-offset: -3px; font-weight: 700; }
+.cons-fig { display: block; max-width: 100%; max-height: 260px; margin: 0 auto .6rem; background: #fff; border-radius: 8px; padding: 4px; }
+.cons-tab td[data-al="e"] { text-align: left; }
+.cons-fonte { margin-top: .4rem; }
+.cons-fonte a { color: var(--suave); }

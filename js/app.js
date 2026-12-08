@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.7';
+const VERSAO = 'v2.8';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -10,6 +10,7 @@ function pai(id) {
   if (p[0] === 'projeto' && p.length > 2) return 'projeto/' + p[1];
   if (p[0] === 'projeto') return 'projetos';
   if (p[0] === 'relatorio') return 'projeto/' + p[1];
+  if (p[0] === 'consulta' && p.length > 1) return 'consulta';
   if (App.modulos.find(x => x.id === id)) return 'verificar';
   return '';
 }
@@ -34,6 +35,8 @@ function rota() {
   if (id === 'projetos') { tit.textContent = 'Projetos'; App.telaProjetos(tela); return; }
   if (id === 'relatorios') { tit.textContent = 'Relatórios'; App.telaRelatorios(tela); return; }
   if (id === 'guia') { tit.textContent = 'Guia técnico'; App.telaGuia(tela); return; }
+  if (id === 'consulta') { tit.textContent = 'Tabelas de consulta'; App.telaConsultaLista(tela); return; }
+  if (p[0] === 'consulta') { const [cid, qs] = p[1].split('?'); const q = new URLSearchParams(qs || '').get('q') || ''; const inf = App.consultaAbas.find(a => a[0] === cid); tit.textContent = inf ? inf[1] : 'Consulta'; App.telaConsulta(tela, cid, q); return; }
   if (p[0] === 'projeto' && p.length === 2) { tit.textContent = 'Projeto ' + p[1]; App.telaProjeto(tela, p[1]); return; }
   if (p[0] === 'projeto' && p[2] === 'novo') { tit.textContent = 'Nova etapa'; App.telaEtapa(tela, p[1], p[3], null); return; }
   if (p[0] === 'projeto' && p[2] === 'etapa') { tit.textContent = 'Etapa do projeto'; App.telaEtapa(tela, p[1], null, p[3]); return; }
@@ -55,6 +58,7 @@ function telaInicial(tela) {
     ['verificar', 'Verificação rápida', 'Calcular e conferir sem vincular a projeto. Os últimos valores ficam salvos.', '⚡'],
     ['projetos', 'Projetos', 'Estudo de caso: abra pelo código do projeto, salve cada etapa de cálculo e gere o memorial.' + (nProj ? ` (${nProj} salvo${nProj > 1 ? 's' : ''})` : ''), '📁'],
     ['relatorios', 'Relatórios', 'Memoriais emitidos por revisão, impressão em PDF e backup dos projetos.', '📄'],
+    ['consulta', 'Tabelas de consulta', 'Roscas, parafusos, arruelas, torques, manilhas, cabos, tubos e mais — com busca.', '📋'],
     ['guia', 'Guia técnico', 'Normas utilizadas, fórmulas de cada cálculo, como usar e o que avaliar.', '📘'],
   ];
   const g = App.el('div', { class: 'inicio-ops' });
