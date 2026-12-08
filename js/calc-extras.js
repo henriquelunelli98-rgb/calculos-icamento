@@ -31,7 +31,7 @@
     r.C16 = r.C15 === '' ? '' : r.C15 / 1000;
     return r;
   }
-  App.extrasInterno = { calcPesos, calcRaio, calcFtools };
+  App.extrasInterno = { calcPesos, calcRaio, calcFtools, MATERIAIS, FORMAS };
 
   App.modulos.push({
     id: 'pesos', titulo: 'Pesos de materiais', desc: 'Peso de tubos, barras e sextavados em 16 materiais',

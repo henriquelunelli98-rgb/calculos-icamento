@@ -74,7 +74,7 @@
     const res = App.el('div'); tela.appendChild(res);
     const g = App.el('div', { class: 'grade' });
     // abas da planilha que fazem cálculo: abrem a calculadora correspondente
-    [['pesos', 'Pesos de materiais', 'Calculadora: tubos, barras e sextavados em 16 materiais'], ['raio', 'Raio de arco', 'Calculadora: raio pela corda e pela flecha'], ['ftools', 'Tensão admissível e Wx', 'Calculadora: σadm = TR/FS e Wx necessário']]
+    [['consulta/pesos-de-materiais', 'Pesos de materiais', 'Tubos, barras e sextavados: peso bruto em 16 materiais'], ['raio', 'Raio de arco', 'Calculadora: raio pela corda e pela flecha'], ['ftools', 'Tensão admissível e Wx', 'Calculadora: σadm = TR/FS e Wx necessário']]
       .forEach(([id, t, d]) => { const a = App.el('a', { class: 'modulo modulo-calc', href: '#' + id }, `<b>${t}</b><small>${d}</small>`); a.onclick = () => sessionStorage.setItem('deConsulta', id); g.appendChild(a); });
     ABAS.forEach(([id, t, d]) => g.appendChild(App.el('a', { class: 'modulo', href: '#consulta/' + id }, `<b>${t}</b><small>${d}</small>`)));
     tela.appendChild(g);
@@ -121,5 +121,35 @@
     desenhar();
     tela.appendChild(App.el('p', { class: 'nota' }, `Fonte: aba “${esc(d.aba)}” da planilha DESENVOLVIMENTO. Arraste a tabela para o lado para ver todas as colunas.`));
   };
+  // ---------- Pesos de materiais no formato da aba da planilha: 5 quadros com medidas e a tabela de 16 materiais ----------
+  const ROTULOS = { C5: 'Diâmetro Externo', C6: 'Diâmetro Interno', C7: 'Comprimento', G5: 'Diâmetro Externo', G6: 'Comprimento', K5: 'Largura', K6: 'Altura', K7: 'Comprimento', K8: 'Parede', O5: 'Largura', O6: 'Altura', O7: 'Comprimento', S5: 'Largura Nominal', S6: 'Comprimento' };
+  const DESTAQUE = ['Aço Comum', 'Alumínio', 'Latão/Bronze', 'Nylon'];   // linhas coloridas na planilha
+  App.telaPesosPlanilha = function (tela) {
+    const E = App.extrasInterno;
+    const pad = { C5: '', C6: '', C7: '', G5: 63, G6: 47, K5: 40, K6: 20, K7: 6000, K8: 1.06, O5: '', O6: '', O7: '', S5: '', S6: '' };
+    const v = App.estado('pesos', pad);   // mesmos valores da calculadora Pesos de materiais
+    const grade = App.el('div', { class: 'pesos-grade' }); tela.appendChild(grade);
+    const quadros = {};
+    E.FORMAS.forEach(f => {
+      const q = App.el('section', { class: 'cartao pesos-quadro' });
+      let h = `<div class="pesos-tit">${f.nome.toUpperCase()}</div><table class="pesos-ent">`;
+      f.ent.forEach(([id]) => { h += `<tr><td>${ROTULOS[id]}</td><td><input inputmode="decimal" data-id="${id}" value="${v[id] === '' || v[id] === undefined ? '' : String(v[id]).replace('.', ',')}"></td><td>mm</td></tr>`; });
+      h += '</table><table class="pesos-tab"><thead><tr><th>TIPO DE MATERIAL</th><th colspan="2">PESO BRUTO</th></tr></thead><tbody></tbody></table>';
+      q.innerHTML = h; grade.appendChild(q); quadros[f.k] = q;
+      q.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { v[inp.dataset.id] = inp.value.trim() === '' ? '' : App.num(inp.value); App.guardar('pesos', v); atualizar(); }));
+    });
+    function atualizar() {
+      const r = E.calcPesos(v);
+      E.FORMAS.forEach(f => {
+        quadros[f.k].querySelector('.pesos-tab tbody').innerHTML = E.MATERIAIS.map(([nome], i) => {
+          const val = r[f.k + (10 + i)];
+          return `<tr${DESTAQUE.includes(nome) ? ' class="pesos-dest"' : ''}><td>${nome}</td><td class="num">${isFinite(val) ? App.fmt(val, 3) : '—'}</td><td>kg</td></tr>`;
+        }).join('');
+      });
+    }
+    atualizar();
+    tela.appendChild(App.el('p', { class: 'nota' }, 'Digite as medidas em mm; o peso bruto aparece na hora para os 16 materiais (sem perdas de corte). Fonte: aba “Pesos de Materiais” da planilha DESENVOLVIMENTO. Os valores ficam salvos e são os mesmos da calculadora Pesos de materiais.'));
+  };
+
   App.consultaAbas = ABAS;
 })();

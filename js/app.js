@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.9';
+const VERSAO = 'v2.10';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -37,6 +37,7 @@ function rota() {
   if (id === 'relatorios') { tit.textContent = 'Relatórios'; App.telaRelatorios(tela); return; }
   if (id === 'guia') { tit.textContent = 'Guia técnico'; App.telaGuia(tela); return; }
   if (id === 'consulta') { tit.textContent = 'Tabelas de consulta'; App.telaConsultaLista(tela); return; }
+  if (p[0] === 'consulta' && p[1] === 'pesos-de-materiais') { tit.textContent = 'Pesos de materiais'; App.telaPesosPlanilha(tela); return; }
   if (p[0] === 'consulta') { const [cid, qs] = p[1].split('?'); const q = new URLSearchParams(qs || '').get('q') || ''; const inf = App.consultaAbas.find(a => a[0] === cid); tit.textContent = inf ? inf[1] : 'Consulta'; App.telaConsulta(tela, cid, q); return; }
   if (p[0] === 'projeto' && p.length === 2) { tit.textContent = 'Projeto ' + p[1]; App.telaProjeto(tela, p[1]); return; }
   if (p[0] === 'projeto' && p[2] === 'novo') { tit.textContent = 'Nova etapa'; App.telaEtapa(tela, p[1], p[3], null); return; }
