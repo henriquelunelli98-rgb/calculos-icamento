@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.8';
+const VERSAO = 'v2.9';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -11,6 +11,7 @@ function pai(id) {
   if (p[0] === 'projeto') return 'projetos';
   if (p[0] === 'relatorio') return 'projeto/' + p[1];
   if (p[0] === 'consulta' && p.length > 1) return 'consulta';
+  if (sessionStorage.getItem('deConsulta') === id) return 'consulta';   // calculadora aberta pelas Tabelas de consulta
   if (App.modulos.find(x => x.id === id)) return 'verificar';
   return '';
 }
@@ -68,7 +69,7 @@ function telaInicial(tela) {
 
 function telaVerificar(tela) {
   const g = App.el('div', { class: 'grade' });
-  App.modulos.forEach(m => { const a = App.el('a', { class: 'modulo', href: '#' + m.id }, `<b>${m.titulo}</b><small>${m.desc}</small>`); g.appendChild(a); });
+  App.modulos.forEach(m => { const a = App.el('a', { class: 'modulo', href: '#' + m.id }, `<b>${m.titulo}</b><small>${m.desc}</small>`); a.onclick = () => sessionStorage.removeItem('deConsulta'); g.appendChild(a); });
   tela.appendChild(g);
   tela.appendChild(App.el('p', { class: 'nota' }, 'Para guardar o cálculo num projeto e gerar relatório, use Projetos na tela inicial.'));
 }

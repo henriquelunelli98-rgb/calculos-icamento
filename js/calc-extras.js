@@ -48,8 +48,8 @@
         const f = FORMAS.find(x => x.k === aba), idx = FORMAS.indexOf(f) + 1;
         App.montarBloco(tela, 'ps' + f.k, { titulo: f.nome, figura: ['img/secao2.png', 'img/secao1.png', 'img/secao6.png', 'img/secao5.png', 'img/secao8.png'][idx - 1],
           campos: f.ent.map(([id, rot]) => ({ id, rotulo: rot, un: 'mm' })),
-          calcular: () => [{ tipo: 'titulo', rotulo: 'Peso bruto por material' }, ...MATERIAIS.map(([nome], i) => ({ rotulo: nome, valor: r[f.k + (10 + i)], un: 'kg', casas: 3, tipo: i === 0 ? 'base' : 'res' }))] }, v, mudou);
-        tela.appendChild(App.el('p', { class: 'nota' }, 'Peso bruto, sem perdas de corte. Aço comum em destaque (7,85 g/cm³).'));
+          calcular: () => [{ tipo: 'titulo', rotulo: 'Peso bruto por material' }, ...MATERIAIS.map(([nome, rho], i) => ({ rotulo: nome, valor: r[f.k + (10 + i)], un: 'kg', casas: 3, tipo: 'res', formula: App.fmt(rho * 1e6, 2) + ' g/cm³' }))] }, v, mudou);
+        tela.appendChild(App.el('p', { class: 'nota' }, 'Peso bruto, sem perdas de corte. Densidades conforme a aba Pesos de Materiais da planilha.'));
         const img = tela.querySelector('img.figura'); if (img) img.onerror = () => img.remove();
         window.scrollTo(0, y);
       };

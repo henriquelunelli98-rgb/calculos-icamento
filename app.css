@@ -200,3 +200,4 @@ main.inicio .inicio-logo { margin-bottom: 9.5rem; }
 .cons-tab td[data-al="e"] { text-align: left; }
 .cons-fonte { margin-top: .4rem; }
 .cons-fonte a { color: var(--suave); }
+.modulo-calc { border-left: 4px solid var(--cor); }

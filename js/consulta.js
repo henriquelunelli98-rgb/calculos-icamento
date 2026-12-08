@@ -73,6 +73,9 @@
     tela.appendChild(busca);
     const res = App.el('div'); tela.appendChild(res);
     const g = App.el('div', { class: 'grade' });
+    // abas da planilha que fazem cálculo: abrem a calculadora correspondente
+    [['pesos', 'Pesos de materiais', 'Calculadora: tubos, barras e sextavados em 16 materiais'], ['raio', 'Raio de arco', 'Calculadora: raio pela corda e pela flecha'], ['ftools', 'Tensão admissível e Wx', 'Calculadora: σadm = TR/FS e Wx necessário']]
+      .forEach(([id, t, d]) => { const a = App.el('a', { class: 'modulo modulo-calc', href: '#' + id }, `<b>${t}</b><small>${d}</small>`); a.onclick = () => sessionStorage.setItem('deConsulta', id); g.appendChild(a); });
     ABAS.forEach(([id, t, d]) => g.appendChild(App.el('a', { class: 'modulo', href: '#consulta/' + id }, `<b>${t}</b><small>${d}</small>`)));
     tela.appendChild(g);
     let tm;
