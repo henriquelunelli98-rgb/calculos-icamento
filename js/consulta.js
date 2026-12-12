@@ -94,6 +94,7 @@
     const d = await carregar(id); preparar(d);
     const busca = App.el('input', { class: 'busca', type: 'search', placeholder: 'Filtrar linhas desta tabela…' }); busca.value = q0 || '';
     tela.appendChild(busca);
+    if (d.notas && d.notas.length) tela.appendChild(App.el('section', { class: 'cartao cons-legenda' }, '<h2>Unidades e legenda</h2>' + d.notas.map(x => `<p>${x}</p>`).join('')));
     const corpo = App.el('div'); tela.appendChild(corpo);
     // figuras ficam junto do bloco mais próximo (acima dele)
     const figPorBloco = d.blocos.map(() => []);

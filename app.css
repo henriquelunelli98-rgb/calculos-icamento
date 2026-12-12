@@ -217,3 +217,5 @@ main.inicio .inicio-logo { margin-bottom: 9.5rem; }
 .pesos-tab td:first-child { text-align: right; }
 .pesos-tab td.num { text-align: right; font-variant-numeric: tabular-nums; width: 5rem; }
 .pesos-tab tr.pesos-dest td { background: #fde5b4; color: #111; }
+
+.cons-legenda p { margin: .3rem 0; font-size: .88rem; }
