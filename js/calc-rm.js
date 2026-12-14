@@ -123,7 +123,7 @@
       ['B', 'B) Carga e comprimento', 'img/rm1-1.png', [
         { id: 'C27', rotulo: 'Tipo de esforço', tipo: 'lista', opcoes: ['Tração', 'Compressão'] }, { id: 'C28', rotulo: 'N – força axial', un: 'kgf' },
         { id: 'C29', rotulo: 'Aplicar o fator dinâmico ψ?', tipo: 'lista', opcoes: ['Sim', 'Não'] }, { id: 'C30', rotulo: 'L – comprimento (entre travamentos)', un: 'mm' },
-        { id: 'C31', rotulo: 'K – flambagem (1,0 biarticulada · 2,0 balanço · 0,8 · 0,65 biengastada)', un: '–' },
+        { id: 'C31', rotulo: 'K – flambagem (1,0 biarticulada · 2,1 balanço · 0,8 engastada-articulada · 0,65 biengastada)', un: '–' },
         { id: 'C32', rotulo: 'Ct – área líquida efetiva (só tração; sem furo = 1)', un: '–' }, { id: 'C33', rotulo: 'γf – ponderação das ações (NBR 8800)', un: '–' },
         { id: 'C34', rotulo: 'ΔT – variação de temperatura', un: '°C' }, { id: 'C35', rotulo: 'α – dilatação térmica (1,2·10⁻⁵)', un: '1/°C' }], []],
       ['C', 'C) Tensão normal: σ = N / A', null, [], [

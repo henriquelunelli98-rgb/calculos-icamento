@@ -104,7 +104,7 @@
       ${f('KL / r ≤ 200 (compressão) ou 300 (tração)')}${f('Ne = π²·E·I mín / (K·L)²     λ0 = √(A·σy / Ne)')}
       ${f('χ = 0,658^λ0²  (λ0 ≤ 1,5)     χ = 0,877 / λ0²  (λ0 > 1,5)')}${f('σadm,flamb = χ · σy / FS')}
       ${f('NBR 8800: Nt,Rd = mín(A·fy / 1,10 ; Ct·A·fu / 1,35)     Nc,Rd = χ·A·fy / 1,10     Nsd = γf · Nd ≤ NRd')}
-      <p>K: 1,0 biarticulada · 2,0 balanço · 0,8 engastada-articulada · 0,65 biengastada (a NBR 8800 recomenda 2,1 no balanço e 0,80 e 0,65 nos casos engastados). Não cobre flambagem local (Q &lt; 1) nem flexo-compressão (use a RM-05).</p>` },
+      <p>K recomendado (NBR 8800, anexo E): 1,0 biarticulada · 2,1 balanço (teórico 2,0) · 0,8 engastada-articulada · 0,65 biengastada. Não cobre flambagem local (Q &lt; 1) nem flexo-compressão (use a RM-05).</p>` },
     { t: 'RM-02 Flexão', h: () => `<p>9 casos de viga: biapoiada (P no centro, P na posição a, carga distribuída), balanço (P na ponta, distribuída), biengastada (P, distribuída) e engastada-apoiada (distribuída, P no centro). O peso próprio pode ser somado no mesmo esquema de apoio.</p>
       ${f('Exemplos: biapoiada M = P·L/4, δ = P·L³/(48·E·I);  w: M = w·L²/8, δ = 5·w·L⁴/(384·E·I)')}${f('Balanço: M = P·L, δ = P·L³/(3·E·I);  w: M = w·L²/2, δ = w·L⁴/(8·E·I)')}
       ${f('σ = M / Wx + My / Wy     τ = V · kτ     σvm = √(σ² + 3τ²)')}${f('Wx nec = M / σadm     Ix nec = Ix · δ / δadm')}
