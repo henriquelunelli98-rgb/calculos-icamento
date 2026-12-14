@@ -1,6 +1,6 @@
 /* Navegação, tela inicial e configurações. */
 'use strict';
-const VERSAO = 'v2.11';
+const VERSAO = 'v3.0';
 const CORES = ['#1f4e79', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7c3aed', '#be185d', '#334155'];
 let hashAnterior = location.hash, ignorarProximo = false;
 
@@ -13,6 +13,8 @@ function pai(id) {
   if (p[0] === 'consulta' && p.length > 1) return 'consulta';
   if (sessionStorage.getItem('deConsulta') === id) return 'consulta';   // calculadora aberta pelas Tabelas de consulta
   if (App.modulos.find(x => x.id === id)) return 'verificar';
+  if ((App.modulosRM || []).find(x => x.id === id)) return 'gerais';
+  if (['verificar', 'projetos', 'relatorios'].includes(id)) return 'icamento';
   return '';
 }
 
@@ -32,6 +34,8 @@ function rota() {
   const tit = document.getElementById('titulo'), volta = document.getElementById('btVoltar');
   volta.hidden = !id; volta.onclick = () => { location.hash = pai(id); };
   if (id === 'config') { tit.textContent = 'Configurações'; telaConfig(tela); return; }
+  if (id === 'icamento') { tit.textContent = 'Instrumentos de carga'; telaIcamento(tela); return; }
+  if (id === 'gerais') { tit.textContent = 'Cálculos gerais'; telaGerais(tela); return; }
   if (id === 'verificar') { tit.textContent = 'Verificação rápida'; telaVerificar(tela); return; }
   if (id === 'projetos') { tit.textContent = 'Projetos'; App.telaProjetos(tela); return; }
   if (id === 'relatorios') { tit.textContent = 'Relatórios'; App.telaRelatorios(tela); return; }
@@ -43,9 +47,9 @@ function rota() {
   if (p[0] === 'projeto' && p[2] === 'novo') { tit.textContent = 'Nova etapa'; App.telaEtapa(tela, p[1], p[3], null); return; }
   if (p[0] === 'projeto' && p[2] === 'etapa') { tit.textContent = 'Etapa do projeto'; App.telaEtapa(tela, p[1], null, p[3]); return; }
   if (p[0] === 'relatorio') { tit.textContent = 'Relatório ' + p[1]; App.telaRelatorio(tela, p[1], p[2]); return; }
-  const m = App.modulos.find(x => x.id === id);
+  const m = App.modulos.concat(App.modulosRM || []).find(x => x.id === id);
   if (m) { tit.textContent = m.titulo; m.abrir(tela); return; }
-  tit.textContent = 'HL Engenharia - Lift Calculator';
+  tit.textContent = 'HL Engenharia - EngCalc';
   telaInicial(tela);
 }
 App.rota = rota;
@@ -53,18 +57,36 @@ App.rota = rota;
 function telaInicial(tela) {
   tela.classList.add('inicio');
   tela.appendChild(App.el('div', { class: 'inicio-fundo' }, App.fundoSVG()));
-  const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p class="nome-app">Lift Calculator</p><p>Cálculos de dispositivos de içamento</p>');
+  const cab = App.el('div', { class: 'inicio-logo' }, App.logoSVG({ largura: 230, cor: 'var(--logo)', cor2: 'var(--logo2)' }) + '<p class="nome-app">EngCalc</p><p>Içamento de cargas e resistência dos materiais</p>');
   tela.appendChild(cab);
+  listaOps(tela, [
+    ['icamento', 'Instrumentos de carga', 'Içamento de cargas: verificação rápida, projetos e relatórios (memoriais).', '🏗️'],
+    ['gerais', 'Cálculos gerais', 'Resistência dos materiais: tração e compressão, flexão, chapas, impacto, torção, contato e Kt.', '📐'],
+    ['consulta', 'Tabelas de consulta', 'Roscas, parafusos, arruelas, torques, manilhas, cabos, tubos e mais — com busca.', '📋'],
+    ['guia', 'Guia técnico', 'Normas utilizadas, fórmulas de cada cálculo, como usar e o que avaliar.', '📘'],
+  ]);
+}
+function listaOps(tela, ops) {
+  const g = App.el('div', { class: 'inicio-ops' });
+  ops.forEach(([h, t, d, ic]) => g.appendChild(App.el('a', { class: 'op', href: '#' + h }, `<span class="op-ic">${ic}</span><span><b>${t}</b><small>${d}</small></span>`)));
+  tela.appendChild(g);
+}
+
+// pasta "Instrumentos de carga" (içamento)
+function telaIcamento(tela) {
   const nProj = Object.keys(App.proj.todos()).length;
-  const ops = [
+  listaOps(tela, [
     ['verificar', 'Verificação rápida', 'Calcular e conferir sem vincular a projeto. Os últimos valores ficam salvos.', '⚡'],
     ['projetos', 'Projetos', 'Estudo de caso: abra pelo código do projeto, salve cada etapa de cálculo e gere o memorial.' + (nProj ? ` (${nProj} salvo${nProj > 1 ? 's' : ''})` : ''), '📁'],
     ['relatorios', 'Relatórios', 'Memoriais emitidos por revisão, impressão em PDF e backup dos projetos.', '📄'],
-    ['consulta', 'Tabelas de consulta', 'Roscas, parafusos, arruelas, torques, manilhas, cabos, tubos e mais — com busca.', '📋'],
-    ['guia', 'Guia técnico', 'Normas utilizadas, fórmulas de cada cálculo, como usar e o que avaliar.', '📘'],
-  ];
-  const g = App.el('div', { class: 'inicio-ops' });
-  ops.forEach(([h, t, d, ic]) => g.appendChild(App.el('a', { class: 'op', href: '#' + h }, `<span class="op-ic">${ic}</span><span><b>${t}</b><small>${d}</small></span>`)));
+  ]);
+}
+
+// guia "Cálculos gerais" (Resistência dos Materiais – abas RM da planilha)
+function telaGerais(tela) {
+  tela.appendChild(App.el('p', { class: 'nota' }, 'Resistência dos Materiais – mesmas fórmulas das abas RM-01 a RM-06 da planilha. Critérios (g, ψ, FS, E, n) e materiais vêm das Configurações.'));
+  const g = App.el('div', { class: 'grade' });
+  (App.modulosRM || []).forEach(m => g.appendChild(App.el('a', { class: 'modulo', href: '#' + m.id }, `<b>${m.titulo}</b><small>${m.desc}</small>`)));
   tela.appendChild(g);
 }
 

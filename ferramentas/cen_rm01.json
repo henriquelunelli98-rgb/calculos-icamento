@@ -1,0 +1,10 @@
+[
+  { "C5": "Tubo redondo", "C6": 60.3, "C7": 0, "C8": 3.91, "C9": "W 200 x 26,6", "C10": "A36", "C27": "Compressão", "C28": 2000, "C29": "Sim", "C30": 1500, "C31": 1, "C32": 1, "C33": 1.4, "C34": 0, "C35": 0.000012 },
+  { "C27": "Tração", "C28": 8000, "C29": "Não", "C32": 0.85, "C34": 40 },
+  { "C5": "Barra retangular / chapa", "C6": 50, "C7": 12.7, "C10": "SAE 4340", "C27": "Compressão", "C31": 2, "C30": 3000 },
+  { "C5": "Perfil do banco (B_DD)", "C9": "W 200 x 26,6", "C10": "ASTM A572 Gr.50" },
+  { "C5": "Tubo retangular", "C6": 80, "C7": 40, "C8": 3, "C10": "SAE 1045" },
+  { "C5": "Tubo quadrado", "C6": 50, "C8": 30, "C27": "Tração" },
+  { "C5": "Barra quadrada", "C6": 30, "C31": 1, "C30": 0 },
+  { "C5": "Barra redonda", "C6": 0 }
+]

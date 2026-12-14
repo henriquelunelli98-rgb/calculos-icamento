@@ -1,4 +1,4 @@
-# Exporta as figuras (imagens, grupos, diagramas) de uma aba para img/<Prefixo>-<n>.png (cópia oculta, somente leitura).
+﻿# Exporta as figuras (imagens, grupos, diagramas) de uma aba para img/<Prefixo>-<n>.png (cópia oculta, somente leitura).
 param([string]$Aba, [string]$Prefixo, [string]$Planilha = 'C:\Users\Henri\Desktop\DESENVOLVIMENTO - Eng. Henrique.xlsm')
 $ErrorActionPreference = 'Stop'
 . "$env:USERPROFILE\.claude\skills\planilha-desenvolvimento-excel\scripts\xlcom.ps1"
@@ -9,7 +9,7 @@ try {
   $ws.Activate()
   $i = 0
   foreach ($sh in @($ws.Shapes)) {
-    if ($sh.Name -match 'Sumário|Botão' -or $sh.Type -eq 8 -or $sh.Type -eq 12) { continue }   # botões e controles
+    if ($sh.Name -match 'Sumário|Botão|Logo' -or $sh.Type -eq 8 -or $sh.Type -eq 12) { continue }   # botões e controles
     if ($sh.Width -lt 40 -or $sh.Height -lt 30) { continue }
     $i++; $arq = "$dir\$Prefixo-$i.png"; $ok = $false
     foreach ($t in 1..3) {

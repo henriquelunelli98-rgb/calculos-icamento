@@ -1,0 +1,11 @@
+[
+  { "C5": "Perfil do banco (B_DD)", "C6": 100, "C7": 200, "C8": 6, "C9": "W 200 x 26,6", "C10": "A36", "C27": "1 – Biapoiada, P no centro", "C28": 1000, "C29": 0, "C30": 3000, "C31": 1000, "C32": "Sim", "C33": "Sim", "C34": 0 },
+  { "C27": "2 – Biapoiada, P na posição a", "C34": 50 },
+  { "C27": "3 – Biapoiada, carga distribuída w", "C29": 500, "C33": "Não" },
+  { "C27": "4 – Balanço, P na ponta", "C5": "Tubo retangular", "C6": 100, "C7": 150, "C8": 4.75 },
+  { "C27": "5 – Balanço, carga distribuída w", "C5": "Barra redonda", "C6": 80, "C33": "Sim" },
+  { "C27": "6 – Biengastada, P no centro", "C5": "Tubo redondo", "C6": 114.3, "C8": 6.02 },
+  { "C27": "7 – Biengastada, carga distribuída w", "C5": "Barra quadrada", "C6": 60, "C32": "Não" },
+  { "C27": "8 – Engastada-apoiada, carga distribuída w", "C5": "Tubo quadrado", "C6": 100, "C8": 0 },
+  { "C27": "9 – Engastada-apoiada, P no centro", "C8": 5, "C10": "SAE 1045 temperado", "C30": 6000 }
+]

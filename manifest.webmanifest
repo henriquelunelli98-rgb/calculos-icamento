@@ -1,7 +1,7 @@
 {
-  "name": "HL Engenharia - Lift Calculator",
-  "short_name": "Lift Calculator",
-  "description": "Lift Calculator – cálculos de dispositivos de içamento (HL Engenharia, Eng. Henrique Lunelli)",
+  "name": "HL Engenharia - EngCalc",
+  "short_name": "EngCalc",
+  "description": "EngCalc – resistência dos materiais e içamento de cargas (HL Engenharia, Eng. Henrique Lunelli)",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

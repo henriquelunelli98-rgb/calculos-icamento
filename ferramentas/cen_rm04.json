@@ -1,0 +1,9 @@
+[
+  { "C5": 20, "C6": "Altura de queda h", "C7": 100, "C8": 2, "C13": "1 – Chapa (dados da aba RM-03)", "C14": 1500, "C15": 5000, "C16": 10, "C17": "Não", "C18": "σy (ação excepcional, sem FS)", "C21": "Tubo quadrado", "C22": 100, "C23": 0, "C24": 4, "C25": "W 200 x 26,6", "C26": "A36" },
+  { "C18": "σadm = σy / FS", "C6": "Velocidade de impacto v", "C8": 3 },
+  { "C13": "2 – Viga biapoiada, impacto no centro", "C17": "Sim" },
+  { "C13": "3 – Viga em balanço, impacto na ponta", "C17": "Não", "C6": "Altura de queda h", "C7": 50 },
+  { "C13": "4 – Barra, impacto axial", "C17": "Sim", "C21": "Barra redonda", "C22": 40 },
+  { "C13": "5 – Rigidez k informada", "C18": "σy (ação excepcional, sem FS)" },
+  { "C13": "2 – Viga biapoiada, impacto no centro", "C21": "Perfil do banco (B_DD)", "C25": "W 150 x 18,0", "C26": "SAE 1045", "C7": 0 }
+]
